@@ -4,130 +4,761 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Meta Tags for SEO & Social Previews -->
-    <title>Travl Vision Calendar 2026 by Biozed Hosen</title>
-    <meta name="description" content="Explore Biozed Hosen's 2026 Interactive Calendar with travel hacks, local explorations, and global inspirations.">
-    <meta property="og:title" content="Vision 2026 Calendar | Biozed Hosen">
-    <meta property="og:description" content="A curated roadmap of inspirations and travel hacks for the year 2026.">
+    <title>🗓️ Vision Calendar 2026–2027 | Bangladesh & World Travel Roadmap</title>
+    <meta name="description" content="Jobs fill your pocket, but adventures fill your soul.">
+    <meta name="author" content="Biozed Hosen">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://sd-travel-calender.netlify.app/">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vision Calendar">
+    <meta property="og:url" content="https://sd-travel-calender.netlify.app/">
+    <meta property="og:title" content="🗓️ Vision Calendar 2026–2027 | Bangladesh & World Travel Roadmap">
+    <meta property="og:description" content="Jobs fill your pocket, but adventures fill your soul.">
+    <meta property="og:image" content="https://sd-travel-calender.netlify.app/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://sd-travel-calender.netlify.app/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vision Calendar 2026–2027 — Bangladesh journeys and world escapes">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sd-travel-calender.netlify.app/">
+    <meta name="twitter:title" content="🗓️ Vision Calendar 2026–2027 | Bangladesh & World Travel Roadmap">
+    <meta name="twitter:description" content="Jobs fill your pocket, but adventures fill your soul.">
+    <meta name="twitter:image" content="https://sd-travel-calender.netlify.app/og-image.jpg">
+    <meta name="twitter:image:alt" content="Vision Calendar 2026–2027 — Bangladesh journeys and world escapes">
+
     <link rel="shortcut icon" href="https://avatars.githubusercontent.com/u/77374630?v=4" type="image/x-icon">
     <meta name="google-site-verification" content="HXHwP76nrzwnkhdFBsfGVgbNxvvQTmSqzPZvU8rKjtY" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
         
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
             background-color: #020617;
             color: #1e293b;
             min-height: 100vh;
+            min-height: 100dvh;
+            max-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
+            padding: clamp(1.75rem, 5.5vw, 4.5rem);
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         .main-card {
-            background: #F1F3F6;
-            border-radius: 2.5rem;
+            position: relative;
+            background: #0b1220;
+            border-radius: 2.25rem;
             box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.4);
             overflow: hidden;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+        }
+
+        .binder-holes {
+            position: absolute;
+            top: 0.55rem;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 clamp(1.1rem, 4vw, 2.4rem);
+            pointer-events: none;
+        }
+        .binder-hole-wrap {
+            position: relative;
+            pointer-events: auto;
+        }
+        .binder-hole {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            background:
+                radial-gradient(circle at 35% 30%, rgba(255,255,255,0.22) 0%, transparent 42%),
+                radial-gradient(circle at 50% 55%, #0a0f1a 0%, #020617 62%, #1e293b 100%);
+            box-shadow:
+                inset 0 2px 3px rgba(0,0,0,0.85),
+                inset 0 -1px 1px rgba(255,255,255,0.18),
+                0 0 0 2px rgba(148, 163, 184, 0.28),
+                0 1px 2px rgba(0,0,0,0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .binder-hole:hover,
+        .binder-hole:focus-visible {
+            transform: scale(1.12);
+            outline: none;
+            box-shadow:
+                inset 0 2px 3px rgba(0,0,0,0.85),
+                inset 0 -1px 1px rgba(255,255,255,0.22),
+                0 0 0 2px rgba(96, 165, 250, 0.55),
+                0 0 10px rgba(59, 130, 246, 0.35);
+        }
+        .binder-hole-wrap.is-open .binder-hole,
+        .binder-hole[aria-expanded="true"] {
+            box-shadow:
+                inset 0 2px 3px rgba(0,0,0,0.85),
+                inset 0 -1px 1px rgba(255,255,255,0.22),
+                0 0 0 2px rgba(250, 204, 21, 0.65),
+                0 0 12px rgba(250, 204, 21, 0.35);
+        }
+        .binder-tip {
+            position: absolute;
+            top: calc(100% + 0.55rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            width: min(220px, calc(100vw - 2.5rem));
+            padding: 0.7rem 0.8rem;
+            border-radius: 0.85rem;
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+            color: #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            z-index: 60;
+        }
+        .binder-tip::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 10px;
+            height: 10px;
+            background: rgba(15, 23, 42, 0.94);
+            border-left: 1px solid rgba(255,255,255,0.14);
+            border-top: 1px solid rgba(255,255,255,0.14);
+        }
+        .binder-hole-wrap.is-left .binder-tip {
+            left: 0;
+            transform: translateX(0) translateY(4px);
+        }
+        .binder-hole-wrap.is-left .binder-tip::before {
+            left: 9px;
+            transform: translateX(0) rotate(45deg);
+        }
+        .binder-hole-wrap.is-right .binder-tip {
+            left: auto;
+            right: 0;
+            transform: translateX(0) translateY(4px);
+        }
+        .binder-hole-wrap.is-right .binder-tip::before {
+            left: auto;
+            right: 9px;
+            transform: translateX(0) rotate(45deg);
+        }
+        .binder-hole-wrap:hover .binder-tip,
+        .binder-hole-wrap:focus-within .binder-tip,
+        .binder-hole-wrap.is-open .binder-tip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+        .binder-hole-wrap.is-left:hover .binder-tip,
+        .binder-hole-wrap.is-left:focus-within .binder-tip,
+        .binder-hole-wrap.is-left.is-open .binder-tip,
+        .binder-hole-wrap.is-right:hover .binder-tip,
+        .binder-hole-wrap.is-right:focus-within .binder-tip,
+        .binder-hole-wrap.is-right.is-open .binder-tip {
+            transform: translateX(0) translateY(0);
+        }
+        .binder-tip-kicker {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fbbf24;
+            margin-bottom: 0.3rem;
+        }
+        .binder-tip-body {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .shared-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            transform: scale(1.03);
+            filter: saturate(1.08) contrast(1.03) brightness(1.02);
+            pointer-events: none;
+        }
+
+        .page-shell {
+            width: min(100%, 1040px);
+            height: min(720px, calc(100dvh - clamp(3.5rem, 11vh, 9rem)));
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            min-height: 0;
+        }
+
+        .main-card > .visual-hero,
+        .main-card > .calendar-panel {
+            min-height: 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            background: transparent;
+            padding-top: 2.1rem;
+        }
+
+        .calendar-panel {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            color: #0f172a;
+            z-index: 1;
+        }
+        .calendar-panel-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .calendar-panel-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15, 23, 42, 0.2) 0%,
+                    rgba(255,255,255,0.12) 18%,
+                    rgba(255,255,255,0.18) 55%,
+                    rgba(255,255,255,0.36) 100%
+                ),
+                linear-gradient(
+                    180deg,
+                    rgba(255,255,255,0.2) 0%,
+                    rgba(255,255,255,0.08) 45%,
+                    rgba(255,255,255,0.16) 100%
+                );
+        }
+        .calendar-panel > *:not(.calendar-panel-bg):not(.pin-tip):not(#pin-feedback) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            grid-auto-rows: 1fr;
+            gap: clamp(6px, 0.9vh, 10px);
+            min-height: 0;
+            flex: 1 1 auto;
+            align-content: stretch;
+        }
+
+        .day-box {
+            aspect-ratio: auto;
+            min-height: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.42);
+            border: 1px solid rgba(255,255,255,0.55);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+            transition: all 0.3s ease;
+            position: relative;
         }
 
         .visual-hero {
             position: relative;
-            background-size: cover;
-            background-position: center;
-            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            background: transparent;
+            z-index: 2;
         }
 
         .visual-hero::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(2, 6, 23, 0.4) 0%, rgba(2, 6, 23, 0.9) 100%);
+            background:
+                linear-gradient(90deg, transparent 0%, transparent 78%, rgba(255,255,255,0.12) 100%),
+                linear-gradient(to bottom, rgba(2, 6, 23, 0.45) 0%, rgba(2, 6, 23, 0.82) 100%);
             z-index: 1;
+            pointer-events: none;
+        }
+
+        .visual-hero::after {
+            display: none;
         }
 
         .content-layer { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
 
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 12px;
-        }
-
-        .day-box {
-            aspect-ratio: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            background: #E6E9EF;
-            border: 1px solid rgba(255,255,255,0.4);
+        .focus-card {
+            cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            outline: none;
+            height: auto;
+            align-self: start;
+        }
+        .focus-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        .focus-card.active-local {
+            background: rgba(59, 130, 246, 0.22);
+            border-color: rgba(96, 165, 250, 0.55);
+            box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25);
+        }
+        .focus-card.active-global {
+            background: rgba(244, 63, 94, 0.2);
+            border-color: rgba(251, 113, 133, 0.55);
+            box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.25);
         }
 
         .is-today {
             background: #3b82f6 !important;
             color: white !important;
             border: 2px solid #2563eb !important;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-            transform: scale(1.1);
+            box-shadow: 0 0 16px rgba(59, 130, 246, 0.45);
+            transform: scale(1.04);
             z-index: 5;
         }
 
-        .day-box:hover:not(.empty) {
-            transform: translateY(-2px);
-            background: #ffffff;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        .day-box .text-sm {
+            font-size: 0.8rem;
+        }
+        .day-box .text-\[7px\] {
+            font-size: 6px;
+            line-height: 1.1;
         }
 
-        .is-holiday { border: 1.5px solid #86efac !important; color: #166534; }
-        .is-weekend { color: #be123c; }
-
-        .bmc-btn {
-            background: #FFDD00;
-            color: #000;
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s;
+        @media (max-width: 1023px) {
+            html, body {
+                overflow: auto;
+                height: auto;
+                max-height: none;
+            }
+            body {
+                padding: 0.75rem;
+                align-items: flex-start;
+            }
+            .page-shell {
+                height: auto;
+                max-height: none;
+                width: 100%;
+            }
+            .main-card {
+                height: auto;
+                border-radius: 1.5rem;
+            }
+            .main-card > .calendar-panel {
+                overflow: hidden;
+            }
+            .calendar-panel {
+                overflow: hidden;
+                margin-left: 0;
+                height: auto;
+            }
+            .calendar-grid {
+                grid-auto-rows: minmax(38px, auto);
+                flex: 0 0 auto;
+            }
+            .day-box {
+                aspect-ratio: 1;
+                height: auto;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .visual-hero {
+                -webkit-mask-image: none;
+                mask-image: none;
+                min-height: 0;
+                padding-top: 2rem !important;
+            }
+            .calendar-panel {
+                padding-top: 2rem !important;
+            }
+            .binder-hole {
+                width: 15px;
+                height: 15px;
+            }
+            .binder-tip {
+                width: min(200px, calc(100vw - 2rem));
+                padding: 0.6rem 0.7rem;
+            }
+            .binder-tip-body {
+                font-size: 0.75rem;
+            }
+            .visual-hero::after {
+                display: none;
+            }
+            .calendar-header {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                padding-right: 2.75rem;
+                row-gap: 0.75rem;
+            }
+            .calendar-header .year-tabs {
+                margin-left: auto;
+            }
+            .day-box .text-sm {
+                font-size: 0.72rem;
+            }
+            .day-box .text-\[7px\] {
+                font-size: 5.5px;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                padding: 0 2px;
+            }
+            .glass-panel {
+                padding: 0.75rem;
+                gap: 0.75rem;
+            }
+            .social-row {
+                gap: 0.35rem;
+            }
+            #hack-text {
+                max-width: none;
+            }
+            .pin-tip {
+                top: 2.1rem;
+                right: 0.85rem;
+            }
+            .pin-tip-btn {
+                animation: none;
+                transform: rotate(10deg);
+            }
+            .pin-tip-card {
+                width: min(210px, calc(100vw - 3rem));
+                right: -0.15rem;
+            }
+            #creator-quote {
+                font-size: 0.9rem;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            #creator-quote-author {
+                margin-top: 0.4rem;
+                font-size: 0.75rem;
+            }
+            .quote-slider {
+                margin-top: 0.55rem;
+            }
+            .quote-nav-btn {
+                width: 28px;
+                height: 28px;
+            }
+            .quote-counter {
+                font-size: 10px;
+            }
+            .quote-block {
+                margin-bottom: 0.75rem;
+            }
+            .month-watermark {
+                position: absolute;
+                left: 0;
+                bottom: -0.15rem;
+                margin: 0;
+                font-size: 2.4rem;
+                opacity: 0.08;
+                z-index: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                max-width: 100%;
+            }
+            .quote-box {
+                position: relative;
+                z-index: 1;
+            }
+            .focus-cards {
+                margin-top: 0.5rem;
+                gap: 0.55rem;
+            }
+            .focus-cards .focus-card {
+                padding: 0.65rem 0.7rem;
+            }
+            .focus-cards .focus-card p {
+                font-size: 0.8rem;
+            }
+            .bn-date-chip {
+                max-width: 9.5rem;
+                font-size: 9px;
+            }
+            .hero-glass-bar {
+                padding: 0.7rem 0.8rem;
+                gap: 0.65rem;
+            }
+            .hero-glass-date {
+                max-width: 46%;
+            }
+            .visual-hero {
+                min-height: auto;
+            }
+            .hero-glass {
+                margin-bottom: 0.85rem !important;
+            }
         }
-        .bmc-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 221, 0, 0.3); }
 
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255,255,255,0.5);
-            border-radius: 1.5rem;
-            padding: 1.25rem;
+        @media (max-width: 380px) {
+            body {
+                padding: 0.45rem;
+            }
+            .main-card {
+                border-radius: 1.15rem;
+            }
+            .visual-hero,
+            .calendar-panel {
+                padding: 1.85rem 1rem 1rem !important;
+            }
+            .calendar-header {
+                flex-direction: column;
+                align-items: stretch;
+                padding-right: 2.5rem;
+            }
+            .calendar-header .year-tabs {
+                margin-left: 0;
+                align-self: flex-start;
+            }
+            .year-tab {
+                padding: 0.3rem 0.6rem;
+                font-size: 10px;
+            }
+            #calendar-month-title {
+                font-size: 1.7rem;
+            }
+            .bn-date-line,
+            .ar-date-line {
+                font-size: 10px;
+            }
+            .social-btn {
+                width: 30px;
+                height: 30px;
+                border-radius: 8px;
+            }
+            .social-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+            .social-row {
+                gap: 0.28rem;
+            }
+            .analog-clock {
+                width: 46px;
+                height: 46px;
+            }
+            .digital-clock {
+                font-size: 1.05rem;
+            }
+            .current-date-highlight {
+                padding: 0.2rem 0.55rem;
+            }
+            #live-date {
+                font-size: 9px;
+            }
+            .bn-date-chip {
+                max-width: 7.5rem;
+            }
+            .hero-glass {
+                border-radius: 0.9rem;
+            }
+            .hero-glass-bar {
+                padding: 0.55rem 0.6rem;
+                gap: 0.5rem;
+            }
+            .month-nav-btn,
+            .bmc-cup {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            .bmc-cup svg {
+                width: 1.1rem;
+                height: 1.1rem;
+            }
+            #creator-quote {
+                font-size: 0.84rem;
+                line-height: 1.35;
+            }
+            .month-watermark {
+                font-size: 2rem;
+            }
         }
-        
-        .social-btn {
-            width: 44px;
-            height: 44px;
+
+        .is-holiday { color: #065f46; }
+
+        .month-nav-btn {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 1rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 12px;
+            flex: 0 0 auto;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .month-nav-btn:hover { background: rgba(255, 255, 255, 0.9); }
+
+        .bmc-cup {
+            width: 3rem;
+            height: 3rem;
+            background: #FFDD00;
+            color: #111;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            box-shadow: 0 2px 8px rgba(255, 221, 0, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .bmc-cup svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        .bmc-cup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 221, 0, 0.45);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.36);
+            backdrop-filter: blur(10px) saturate(1.1);
+            -webkit-backdrop-filter: blur(10px) saturate(1.1);
+            border: 1px solid rgba(255,255,255,0.55);
+            border-radius: 1.25rem;
+            padding: 0.85rem 1rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .year-tabs {
+            background: rgba(255, 255, 255, 0.36) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        #travel-link {
+            background: rgba(15, 23, 42, 0.82) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .social-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: clamp(0.28rem, 1.6vw, 0.5rem);
+            max-width: 100%;
+        }
+        .social-btn {
+            width: clamp(28px, 8vw, 38px);
+            height: clamp(28px, 8vw, 38px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
             transition: transform 0.2s, background 0.2s;
             color: white;
+            flex: 0 0 auto;
+        }
+        .social-btn svg {
+            width: clamp(14px, 4.2vw, 20px);
+            height: clamp(14px, 4.2vw, 20px);
         }
         .social-btn:hover { transform: translateY(-3px); opacity: 0.9; }
 
         .current-date-highlight {
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.2);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
             padding: 0.25rem 0.75rem;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-glass {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 1.05rem;
+            backdrop-filter: blur(16px) saturate(1.25);
+            -webkit-backdrop-filter: blur(16px) saturate(1.25);
+            box-shadow:
+                0 10px 28px rgba(2, 6, 23, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        .hero-glass-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.85rem 0.95rem;
+        }
+        .hero-glass-brand {
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 0;
+        }
+        .hero-glass-date {
+            flex: 0 1 auto;
+            max-width: 48%;
+            padding: 0;
+        }
+        .hero-glass .bn-date-chip {
+            color: rgba(224, 242, 254, 0.95);
+            text-shadow: 0 1px 8px rgba(2, 6, 23, 0.35);
+        }
+        .hero-glass .ar-date-chip {
+            color: rgba(254, 215, 170, 0.98);
+        }
+        .hero-glass .digital-clock {
+            color: #e0f2fe;
+        }
+        .hero-glass .digital-clock-label {
+            color: rgba(226, 232, 240, 0.78);
+        }
+        .hero-glass .analog-clock {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.28);
         }
 
         #copy-feedback {
@@ -143,8 +774,165 @@
             display: none;
         }
 
+        .pin-tip {
+            position: absolute;
+            top: 2.35rem;
+            right: 1.1rem;
+            z-index: 40;
+        }
+        .pin-tip-btn {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent !important;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            cursor: pointer;
+            transform: rotate(12deg);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: pin-float 3.2s ease-in-out infinite;
+        }
+        .pin-tip-btn:hover,
+        .pin-tip-btn:focus-visible {
+            transform: rotate(0deg) translateY(-4px) scale(1.08);
+            outline: none;
+            animation: none;
+            background: transparent !important;
+            box-shadow: none;
+        }
+        .pin-tip-btn[aria-expanded="true"] {
+            transform: rotate(0deg) translateY(-2px) scale(1.04);
+            animation: none;
+            background: transparent !important;
+            box-shadow: none;
+        }
+        .pin-tip-btn img {
+            width: 56px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 8px 12px rgba(185, 28, 28, 0.28));
+            pointer-events: none;
+            user-select: none;
+        }
+        @keyframes pin-float {
+            0%, 100% { transform: rotate(12deg) translateY(0); }
+            50% { transform: rotate(12deg) translateY(-3px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pin-tip-btn { animation: none; }
+        }
+        .pin-tip-card {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: min(228px, calc(100vw - 2.5rem));
+            padding: 0.85rem 0.95rem 0.9rem;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            color: #334155;
+            box-shadow:
+                0 4px 6px rgba(15, 23, 42, 0.04),
+                0 18px 36px rgba(15, 23, 42, 0.12);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px) scale(0.98);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            z-index: 40;
+            pointer-events: none;
+            text-align: left;
+        }
+        .pin-tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f87171, #ef4444, transparent);
+        }
+        .pin-tip-card::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            right: 14px;
+            border: 7px solid transparent;
+            border-bottom-color: #fff;
+        }
+        .pin-tip:hover .pin-tip-card,
+        .pin-tip:focus-within .pin-tip-card,
+        .pin-tip.is-open .pin-tip-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .pin-tip-kicker {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #ef4444;
+            margin-bottom: 0.3rem;
+        }
+        .pin-tip-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.3;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.01em;
+        }
+        .pin-tip-body {
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #64748b;
+            margin-bottom: 0.7rem;
+        }
+        .pin-tip-shortcut {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 10px;
+            font-weight: 700;
+            color: #94a3b8;
+            padding-top: 0.55rem;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+        .pin-tip-shortcut kbd {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.35rem;
+            padding: 0.12rem 0.4rem;
+            font-size: 10px;
+            color: #475569;
+            font-family: inherit;
+            box-shadow: 0 1px 0 #e2e8f0;
+        }
+        #pin-feedback {
+            position: absolute;
+            top: 3.35rem;
+            right: 0.75rem;
+            background: #0f172a;
+            color: white;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            display: none;
+            white-space: nowrap;
+            z-index: 35;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+        }
+
         .is-govt-holiday {
-            background: #fde68a !important; /* soft amber */
+            background: rgba(253, 230, 138, 0.82) !important; /* soft amber */
             border: 2px solid #f59e0b !important;
             color: #92400e !important;
             box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
@@ -153,16 +941,634 @@
         /* SD Holiday base style */
         .is-sd-holiday {
             border: 2px solid #a855f7 !important; /* purple border */
-            background: #f5f3ff;
+            background: rgba(245, 243, 255, 0.78);
             color: #5b21b6;
         }
 
         /* SD Holiday hover */
+        .day-box.is-sd-holiday {
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
         .day-box.is-sd-holiday:hover {
             background: #a855f7 !important;
             color: #ffffff !important;
             box-shadow: 0 10px 20px rgba(168, 85, 247, 0.45);
             transform: translateY(-3px) scale(1.05);
+            z-index: 20;
+        }
+        .day-box.is-sd-holiday .sd-holiday-tip {
+            position: absolute;
+            left: 50%;
+            top: calc(100% + 6px);
+            bottom: auto;
+            transform: translateX(-50%) translateY(-4px);
+            min-width: 120px;
+            max-width: 180px;
+            padding: 0.4rem 0.55rem;
+            border-radius: 0.55rem;
+            background: rgba(15, 23, 42, 0.96);
+            color: #f8fafc;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+            letter-spacing: 0.01em;
+            white-space: normal;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.28);
+            z-index: 30;
+        }
+        .day-box.is-sd-holiday .sd-holiday-tip::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            top: auto;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-bottom-color: rgba(15, 23, 42, 0.96);
+            border-top-color: transparent;
+        }
+        .day-box.is-sd-holiday:hover .sd-holiday-tip,
+        .day-box.is-sd-holiday:focus-within .sd-holiday-tip,
+        .day-box.is-optional-holiday:hover .sd-holiday-tip,
+        .day-box.is-optional-holiday:focus-within .sd-holiday-tip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Optional holidays stay on the grid, marked pink */
+        .day-box.is-optional-holiday:not(.is-today) {
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            border: 2px solid #ec4899 !important;
+            background: rgba(252, 231, 243, 0.94) !important;
+            color: #9d174d !important;
+            box-shadow: inset 0 0 0 1px rgba(236, 72, 153, 0.12);
+        }
+        .day-box.is-optional-holiday:not(.is-today):hover {
+            background: #ec4899 !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.4);
+            transform: translateY(-3px) scale(1.05);
+            z-index: 20;
+        }
+        .day-box.is-optional-holiday .optional-mark {
+            color: #db2777;
+        }
+        .day-box.is-optional-holiday:hover .optional-mark {
+            color: #ffffff;
+        }
+        .day-box.is-optional-holiday .sd-holiday-tip,
+        .day-box.has-optional-mark .sd-holiday-tip {
+            position: absolute;
+            left: 50%;
+            top: calc(100% + 6px);
+            transform: translateX(-50%) translateY(-4px);
+            min-width: 120px;
+            max-width: 180px;
+            padding: 0.4rem 0.55rem;
+            border-radius: 0.55rem;
+            background: rgba(131, 24, 67, 0.96);
+            color: #fdf2f8;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+            white-space: normal;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+            box-shadow: 0 10px 22px rgba(131, 24, 67, 0.28);
+            z-index: 30;
+        }
+        .day-box.is-optional-holiday .sd-holiday-tip::after,
+        .day-box.has-optional-mark .sd-holiday-tip::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-bottom-color: rgba(131, 24, 67, 0.96);
+        }
+        .day-box.has-optional-mark:hover .sd-holiday-tip,
+        .day-box.has-optional-mark:focus-within .sd-holiday-tip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .day-box.is-optional-holiday::after,
+        .day-box.has-optional-mark::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ec4899;
+            box-shadow: 0 0 0 1.5px #fff;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .day-box.is-optional-holiday:hover::after {
+            background: #fff;
+            box-shadow: none;
+        }
+        .day-box.is-weekend.is-optional-holiday:not(.is-today) {
+            box-shadow: 0 0 0 2px #e9d5ff, 0 0 12px rgba(125, 211, 252, 0.55) !important;
+        }
+        .day-box.is-weekend.is-optional-holiday:not(.is-today):hover {
+            box-shadow: 0 0 0 2px #c4b5fd, 0 10px 20px rgba(236, 72, 153, 0.4) !important;
+        }
+
+        .year-tab {
+            padding: 0.4rem 0.9rem;
+            border-radius: 0.75rem;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            background: transparent;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .year-tab:hover { color: #475569; background: #e2e8f0; }
+        .year-tab.active {
+            color: #1e40af;
+            background: #dbeafe;
+            border-color: #93c5fd;
+        }
+
+        .quote-lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            padding: 2px;
+            margin-bottom: 0.75rem;
+        }
+        .quote-lang-btn {
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: rgba(226, 232, 240, 0.55);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+        }
+        .quote-lang-btn:hover { color: #e2e8f0; }
+        .quote-lang-btn.active {
+            color: #fff;
+            background: rgba(59, 130, 246, 0.55);
+        }
+        #creator-quote.is-bn {
+            font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+            font-style: normal;
+        }
+        #creator-quote {
+            font-size: clamp(0.92rem, 2.4vw, 1.25rem);
+            line-height: 1.45;
+            transition: opacity 0.22s ease;
+        }
+        #creator-quote.is-fading {
+            opacity: 0;
+        }
+        .quote-block {
+            position: relative;
+            min-width: 0;
+        }
+        .month-watermark {
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            opacity: 0.1;
+            line-height: 1;
+            margin-top: 0.75rem;
+        }
+        .quote-slider {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-top: 0.85rem;
+        }
+        .quote-nav-btn {
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+        .quote-nav-btn:hover {
+            background: rgba(59, 130, 246, 0.35);
+            border-color: rgba(147, 197, 253, 0.45);
+            transform: translateY(-1px);
+        }
+        .quote-nav-btn:focus-visible {
+            outline: 2px solid rgba(96, 165, 250, 0.7);
+            outline-offset: 2px;
+        }
+        .quote-counter {
+            min-width: 3.25rem;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: rgba(226, 232, 240, 0.7);
+        }
+
+        .bn-date-line {
+            font-family: 'Noto Sans Bengali', 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 0.25rem;
+            letter-spacing: 0.01em;
+            line-height: 1.35;
+        }
+
+        .bn-date-chip {
+            font-family: 'Noto Sans Bengali', 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(147, 197, 253, 0.95);
+            margin-top: 0.35rem;
+            text-align: right;
+            line-height: 1.45;
+        }
+
+        .ar-date-chip {
+            color: rgba(253, 186, 116, 0.95);
+            margin-top: 0.2rem;
+        }
+
+        .ar-date-line {
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+
+        .hero-clock {
+            margin-top: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .analog-clock {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1.5px solid rgba(96, 165, 250, 0.45);
+            box-shadow: inset 0 0 12px rgba(59, 130, 246, 0.15), 0 4px 14px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+        }
+
+        .analog-clock::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            pointer-events: none;
+        }
+
+        .analog-clock .tick {
+            position: absolute;
+            width: 1.5px;
+            height: 4px;
+            background: rgba(148, 163, 184, 0.7);
+            left: 50%;
+            top: 4px;
+            transform-origin: 50% 24px;
+            margin-left: -0.75px;
+            border-radius: 1px;
+        }
+
+        .analog-clock .tick.major {
+            height: 5px;
+            width: 2px;
+            margin-left: -1px;
+            background: rgba(147, 197, 253, 0.95);
+        }
+
+        .analog-clock .hand {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: 50% 100%;
+            border-radius: 2px;
+            background: #e2e8f0;
+        }
+
+        .analog-clock .hand.hour {
+            width: 2.5px;
+            height: 14px;
+            margin-left: -1.25px;
+            background: #93c5fd;
+        }
+
+        .analog-clock .hand.minute {
+            width: 2px;
+            height: 18px;
+            margin-left: -1px;
+            background: #f8fafc;
+        }
+
+        .analog-clock .hand.second {
+            width: 1px;
+            height: 20px;
+            margin-left: -0.5px;
+            background: #60a5fa;
+        }
+
+        .analog-clock .center-dot {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #60a5fa;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 6px rgba(96, 165, 250, 0.8);
+            z-index: 2;
+        }
+
+        .digital-clock {
+            font-family: 'Plus Jakarta Sans', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #93c5fd;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .digital-clock span {
+            opacity: 0.45;
+            animation: blink-colon 1s step-end infinite;
+        }
+
+        @keyframes blink-colon {
+            50% { opacity: 0.15; }
+        }
+
+        .digital-clock-label {
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(148, 163, 184, 0.85);
+            margin-top: 0.3rem;
+        }
+
+        .year-theme-line {
+            display: none;
+            margin-top: 0.28rem;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: #b45309;
+            line-height: 1.35;
+        }
+
+        .day-box.is-world-day:not(.is-today):not(.is-weekend) {
+            border: 1.5px solid #f59e0b;
+            background: rgba(254, 243, 199, 0.78);
+            color: #92400e;
+        }
+
+        /* Dream border: lavender → blush → sky. Government, observance, season, and Sat/Sun. */
+        .day-box.is-weekend:not(.is-today):not(.is-optional-holiday),
+        .day-box.is-holiday:not(.is-today):not(.is-optional-holiday),
+        .day-box.is-observance:not(.is-today),
+        .day-box.is-season:not(.is-today),
+        .day-box.is-sd-holiday.is-weekend:not(.is-today),
+        .day-box.is-world-day.is-weekend:not(.is-today) {
+            --day-fill: rgba(255, 255, 255, 0.9);
+            color: #6d28d9;
+            border: 2px solid transparent !important;
+            background-image:
+                linear-gradient(var(--day-fill), var(--day-fill)),
+                linear-gradient(145deg, #c4b5fd 0%, #f0abfc 48%, #7dd3fc 100%) !important;
+            background-origin: border-box !important;
+            background-clip: padding-box, border-box !important;
+        }
+        .day-box.is-holiday:not(.is-today):not(.is-optional-holiday) {
+            --day-fill: rgba(209, 250, 229, 0.97);
+            color: #065f46 !important;
+        }
+        .day-box.is-observance:not(.is-today) {
+            --day-fill: rgba(237, 233, 254, 0.97);
+            color: #5b21b6 !important;
+        }
+        .day-box.is-season:not(.is-today) {
+            --day-fill: rgba(255, 237, 213, 0.97);
+            color: #9a3412 !important;
+        }
+        .day-box.is-world-day.is-weekend:not(.is-today) {
+            --day-fill: rgba(254, 243, 199, 0.96);
+            color: #92400e !important;
+        }
+        .day-box.is-sd-holiday.is-weekend:not(.is-today) {
+            --day-fill: rgba(245, 243, 255, 0.97);
+            color: #5b21b6 !important;
+        }
+        .day-box.is-weekend.is-sd-holiday:not(.is-today):hover {
+            --day-fill: #a855f7;
+            color: #ffffff !important;
+        }
+        .dream-col {
+            background: linear-gradient(90deg, #8b5cf6, #e879f9 55%, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .day-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.28rem 0.65rem;
+            margin: 0 0 0.45rem;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+        .day-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+        }
+        .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            box-sizing: border-box;
+            flex: 0 0 auto;
+        }
+        .swatch-dream,
+        .swatch-gov,
+        .swatch-obs,
+        .swatch-season {
+            border: 1.5px solid transparent;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-image:
+                linear-gradient(var(--swatch-fill), var(--swatch-fill)),
+                linear-gradient(145deg, #c4b5fd, #f0abfc 48%, #7dd3fc);
+        }
+        .swatch-dream { --swatch-fill: #fff; }
+        .swatch-gov { --swatch-fill: #d1fae5; }
+        .swatch-obs { --swatch-fill: #ede9fe; }
+        .swatch-season { --swatch-fill: #ffedd5; }
+        .swatch-optional {
+            background: #fce7f3;
+            border: 1.5px solid #ec4899;
+            box-shadow: inset 0 0 0 1px rgba(236, 72, 153, 0.15);
+        }
+        .swatch-bday {
+            background: #ffe4e6;
+            border: 1.5px solid #fb7185;
+        }
+        .legend-bullet,
+        .govt-bullet {
+            color: #047857;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .legend-bullet {
+            font-size: 12px;
+        }
+        .day-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+        }
+        .govt-bullet {
+            font-size: 13px;
+        }
+        .day-box.is-today .govt-bullet {
+            color: #ecfdf5;
+        }
+        .bday-mark {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-size: 9px;
+            line-height: 1;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .bday-name {
+            font-size: 6px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #be123c;
+            line-height: 1.1;
+            text-align: center;
+            margin-top: 1px;
+            max-width: 100%;
+            padding: 0 2px;
+        }
+        .day-box.is-birthday:not(.is-holiday):not(.is-optional-holiday):not(.is-observance):not(.is-season):not(.is-weekend):not(.is-sd-holiday):not(.is-world-day):not(.is-today) {
+            border: 2px solid #fb7185 !important;
+            background: rgba(255, 241, 242, 0.94) !important;
+            color: #9f1239 !important;
+        }
+        .day-box.is-today .bday-name {
+            color: #ffe4e6;
+        }
+
+        .main-card.theme-2027 {
+            box-shadow:
+                0 0 0 1px rgba(251, 191, 36, 0.45),
+                0 0 70px rgba(251, 191, 36, 0.16),
+                0 50px 100px -20px rgba(0, 0, 0, 0.45);
+        }
+        .main-card.theme-2027 .year-theme-line { display: block; }
+        .main-card.theme-2027 #roadmap-label { color: #b45309; }
+        .main-card.theme-2027 .year-tab.active {
+            color: #78350f;
+            background: linear-gradient(180deg, #fff7d6, #fbbf24);
+            border-color: #f59e0b;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+        }
+        .main-card.theme-2027 .visual-hero::before {
+            background:
+                linear-gradient(90deg, transparent 0%, transparent 72%, rgba(251, 191, 36, 0.18) 100%),
+                linear-gradient(to bottom, rgba(49, 28, 8, 0.28) 0%, rgba(2, 6, 23, 0.86) 100%);
+        }
+        .main-card.theme-2027 .hero-glass .text-blue-300 { color: #fcd34d; }
+        .main-card.theme-2027 .analog-clock {
+            border-color: rgba(251, 191, 36, 0.75);
+            box-shadow: inset 0 0 12px rgba(251, 191, 36, 0.22), 0 0 16px rgba(251, 191, 36, 0.28);
+        }
+        .main-card.theme-2027 .quote-lang-btn.active {
+            background: rgba(217, 119, 6, 0.75);
+        }
+        .main-card.theme-2027 #global-focus-card h4 { color: #fbbf24 !important; }
+        .main-card.theme-2027 #live-date { color: #fde68a; }
+        .main-card.theme-2027 .current-date-highlight .bg-blue-400 { background-color: #fbbf24 !important; }
+        .main-card.theme-2027 .quote-block::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            bottom: -6px;
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 46% 46%,
+                    rgba(255, 251, 235, 0.98) 0 7px,
+                    transparent 8px 24px,
+                    #fde68a 25px 28px,
+                    rgba(2, 6, 23, 0.15) 29px 44px,
+                    transparent 45px);
+            filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.7));
+            pointer-events: none;
+            z-index: 0;
+        }
+        .main-card.theme-2027 .month-watermark {
+            position: relative;
+            z-index: 1;
+            opacity: 0.28;
+            background: linear-gradient(90deg, #fde68a, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .main-card.theme-2027 .is-today {
+            background: #1c1408 !important;
+            color: #fffbeb !important;
+            border: 2px solid #fbbf24 !important;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28), 0 0 18px rgba(251, 191, 36, 0.4);
         }
 
     </style>
@@ -170,111 +1576,188 @@
 </head>
 <body>
 
-    <div class="max-w-7xl mx-auto w-full">
-        <div class="main-card flex flex-col lg:flex-row min-h-[850px]">
+    <div class="page-shell">
+        <div class="main-card flex flex-col lg:flex-row">
+            <div class="shared-bg" id="shared-bg" aria-hidden="true"></div>
+
+            <div class="binder-holes" aria-label="Daily suggestions">
+                <div class="binder-hole-wrap is-left" id="hole-wrap-1">
+                    <button type="button" class="binder-hole" id="hole-btn-1" aria-expanded="false" aria-describedby="hole-tip-1" title="Suggestion 1" onclick="toggleHoleTip(event, 1)"></button>
+                    <div class="binder-tip" id="hole-tip-1" role="tooltip">
+                        <p class="binder-tip-kicker">Suggestion 1</p>
+                        <p class="binder-tip-body">Correct After That Click</p>
+                    </div>
+                </div>
+                <div class="binder-hole-wrap is-center" id="hole-wrap-2">
+                    <button type="button" class="binder-hole" id="hole-btn-2" aria-expanded="false" aria-describedby="hole-tip-2" title="Suggestion 2" onclick="toggleHoleTip(event, 2)"></button>
+                    <div class="binder-tip" id="hole-tip-2" role="tooltip">
+                        <p class="binder-tip-kicker">Suggestion 2</p>
+                        <p class="binder-tip-body">Riding the waves — not coffee after 4 pm</p>
+                    </div>
+                </div>
+                <div class="binder-hole-wrap is-right" id="hole-wrap-3">
+                    <button type="button" class="binder-hole" id="hole-btn-3" aria-expanded="false" aria-describedby="hole-tip-3" title="Suggestion 3" onclick="toggleHoleTip(event, 3)"></button>
+                    <div class="binder-tip" id="hole-tip-3" role="tooltip">
+                        <p class="binder-tip-kicker">Suggestion 3</p>
+                        <p class="binder-tip-body">Look at yourself in the mirror — you are the only one version of you. And look up at night.</p>
+                    </div>
+                </div>
+            </div>
             
             <!-- Left Side -->
-            <div id="hero-side" class="lg:w-5/12 visual-hero p-10 sm:p-14 text-white">
+            <div id="hero-side" class="lg:w-5/12 visual-hero p-6 sm:p-8 text-white">
                 <div class="content-layer">
-                    <div class="flex justify-between items-center mb-10">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-lg">B</div>
-                            <div>
-                                <h3 class="text-xs font-black tracking-widest uppercase text-blue-400">Creator's Perspective</h3>
-                                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Vision 2026</p>
-                            </div>
-                        </div>
-                        <div class="current-date-highlight">
-                            <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-                            <span id="live-date" class="text-[10px] font-black uppercase tracking-widest text-blue-400"></span>
-                        </div>
-                    </div>
-
-                    <div class="mb-auto">
-                        <div class="quote-box mb-8">
-                            <svg class="w-8 h-8 text-blue-500/50 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9125 16 16.0171 16H19.0171V14.011L14.062 14.011C12.399 14.011 11.05 12.662 11.05 11L11.05 5.01101C11.05 3.34801 12.399 1.99901 14.062 1.99901H19.0171C20.6801 1.99901 22.0291 3.34801 22.0291 5.01101V11.011C22.0291 12.674 20.6801 14.023 19.0171 14.023H19.0171V16H16.0171C14.9125 16 14.017 16.8954 14.017 18V21H14.017ZM3.01709 21L3.01709 18C3.01709 16.8954 3.91254 16 5.01709 16H8.01709V14.011L3.06195 14.011C1.39895 14.011 0.05 12.662 0.05 11L0.05 5.01101C0.05 3.34801 1.39895 1.99901 3.06195 1.99901H8.01709C9.68009 1.99901 11.0291 3.34801 11.0291 5.01101V11.011C11.0291 12.674 9.68009 14.023 8.01709 14.023H8.01709V16H5.01709C3.91254 16 3.01709 16.8954 3.01709 18V21H3.01709Z"/></svg>
-                            <p id="creator-quote" class="text-xl sm:text-2xl font-medium leading-relaxed italic text-slate-100"></p>
-                            
-                            <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-6">
-                                <div>
-                                    <p class="text-blue-400 font-black text-[10px] uppercase tracking-[0.25em] mb-3">Developed by</p>
-                                    <div class="flex items-center gap-4">
-                                        <span class="text-sm font-bold text-white tracking-wide">Biozed Hosen</span>
-                                        <div class="h-4 w-[1px] bg-white/20"></div>
-                                        <a href="https://github.com/coderbiozed" class="text-white/40 hover:text-white transition-all transform hover:scale-110">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                                        </a>
-                                    </div>
-                                </div>
-                                <a href="https://buymeacoffee.com/biozedhosen" target="_blank" class="bmc-btn group">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-                                    <span>Buy me a coffee</span>
+                    <div class="hero-glass hero-glass-bar mb-5">
+                        <div class="hero-glass-brand">
+                            <p class="text-blue-300 font-black text-[10px] uppercase tracking-[0.25em] mb-2">Developed by</p>
+                            <div class="flex items-center gap-3 whitespace-nowrap">
+                                <span class="text-sm font-bold text-white tracking-wide whitespace-nowrap">Biozed Hosen</span>
+                                <div class="h-4 w-[1px] bg-white/25"></div>
+                                <a href="https://github.com/coderbiozed" class="text-white/55 hover:text-white transition-all transform hover:scale-110" aria-label="GitHub">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                                 </a>
                             </div>
+                            <div class="hero-clock" aria-live="polite">
+                                <div class="analog-clock" id="analog-clock" aria-hidden="true">
+                                    <div class="hand hour" id="hour-hand"></div>
+                                    <div class="hand minute" id="minute-hand"></div>
+                                    <div class="hand second" id="second-hand"></div>
+                                    <div class="center-dot"></div>
+                                </div>
+                                <div>
+                                    <div class="digital-clock" id="digital-clock">00<span>:</span>00<span>:</span>00</div>
+                                    <div class="digital-clock-label" id="digital-clock-ampm">Local time</div>
+                                </div>
+                            </div>
                         </div>
-
-                        <h1 id="month-name" class="text-7xl sm:text-9xl font-black tracking-tighter opacity-10 uppercase pointer-events-none select-none transition-all duration-700">January</h1>
+                        <div class="hero-glass-date text-right">
+                            <div class="current-date-highlight">
+                                <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                                <span id="live-date" class="text-[10px] font-black uppercase tracking-widest text-sky-100"></span>
+                            </div>
+                            <p id="bangla-date-chip" class="bn-date-chip"></p>
+                            <p id="arabic-date-chip" class="bn-date-chip ar-date-chip"></p>
+                        </div>
                     </div>
 
-                    <div class="mt-12 grid grid-cols-2 gap-4">
-                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                            <h4 class="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-2">Local Focus</h4>
-                            <p id="local-title" class="font-bold text-lg leading-tight"></p>
+                    <div class="quote-block mb-auto">
+                        <div class="quote-box">
+                            <div class="flex items-center justify-between gap-3 mb-1">
+                                <svg class="w-6 h-6 text-blue-500/50 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9125 16 16.0171 16H19.0171V14.011L14.062 14.011C12.399 14.011 11.05 12.662 11.05 11L11.05 5.01101C11.05 3.34801 12.399 1.99901 14.062 1.99901H19.0171C20.6801 1.99901 22.0291 3.34801 22.0291 5.01101V11.011C22.0291 12.674 20.6801 14.023 19.0171 14.023H19.0171V16H16.0171C14.9125 16 14.017 16.8954 14.017 18V21H14.017ZM3.01709 21L3.01709 18C3.01709 16.8954 3.91254 16 5.01709 16H8.01709V14.011L3.06195 14.011C1.39895 14.011 0.05 12.662 0.05 11L0.05 5.01101C0.05 3.34801 1.39895 1.99901 3.06195 1.99901H8.01709C9.68009 1.99901 11.0291 3.34801 11.0291 5.01101V11.011C11.0291 12.674 9.68009 14.023 8.01709 14.023H8.01709V16H5.01709C3.91254 16 3.01709 16.8954 3.01709 18V21H3.01709Z"/></svg>
+                                <div class="quote-lang-switch" role="tablist" aria-label="Quote language">
+                                    <button type="button" class="quote-lang-btn active" data-lang="en" onclick="setQuoteLang('en')" role="tab" aria-selected="true">EN</button>
+                                    <button type="button" class="quote-lang-btn" data-lang="bn" onclick="setQuoteLang('bn')" role="tab" aria-selected="false">বাংলা</button>
+                                </div>
+                            </div>
+                            <p id="creator-quote" class="font-medium italic text-slate-100"></p>
+                            <p id="creator-quote-author" class="mt-2 text-sm font-medium text-slate-400">― Prophet Mohammad</p>
+                            <div class="quote-slider" aria-label="Quote slider">
+                                <button type="button" class="quote-nav-btn" id="quote-prev" onclick="slideQuote(-1)" aria-label="Previous quote">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                                </button>
+                                <span id="quote-counter" class="quote-counter">1 / 40</span>
+                                <button type="button" class="quote-nav-btn" id="quote-next" onclick="slideQuote(1)" aria-label="Next quote">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                                </button>
+                            </div>
                         </div>
-                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                            <h4 class="text-[10px] font-black uppercase tracking-widest text-rose-400 mb-2">Global Vision</h4>
-                            <p id="intl-title" class="font-bold text-lg leading-tight"></p>
-                        </div>
+                        <h1 id="month-name" class="month-watermark font-black tracking-tighter uppercase pointer-events-none select-none transition-all duration-700">January</h1>
+                    </div>
+
+                    <div class="focus-cards mt-auto grid grid-cols-2 gap-3 items-start">
+                        <button type="button" id="local-focus-card" class="focus-card active-local text-left p-3 rounded-2xl bg-white/5 backdrop-blur-md" onclick="setHeroFocus('local')" aria-pressed="true">
+                            <h4 class="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-1">Local Focus</h4>
+                            <p id="local-title" class="font-bold text-sm leading-tight"></p>
+                        </button>
+                        <button type="button" id="global-focus-card" class="focus-card text-left p-3 rounded-2xl bg-white/5 backdrop-blur-md" onclick="setHeroFocus('global')" aria-pressed="false">
+                            <h4 class="text-[10px] font-black uppercase tracking-widest text-rose-400 mb-1">Global Vision</h4>
+                            <p id="intl-title" class="font-bold text-sm leading-tight"></p>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- Right Side -->
-            <div class="lg:w-7/12 p-10 sm:p-14 flex flex-col">
-                <div class="flex justify-between items-end mb-8">
-                    <div>
-                        <h2 id="calendar-month-title" class="text-4xl font-black text-slate-800 tracking-tight"></h2>
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Vision RoadMap 2026</p>
+            <div class="lg:w-7/12 p-6 sm:p-8 flex flex-col calendar-panel">
+                <div class="calendar-panel-bg" id="calendar-panel-bg" aria-hidden="true"></div>
+                <div id="pin-feedback">Ready to bookmark</div>
+                <div class="pin-tip" id="pin-tip">
+                    <button type="button" class="pin-tip-btn" id="pin-tip-btn" aria-expanded="false" aria-describedby="pin-tip-card" title="Pin this calendar" onclick="togglePinTip(event)">
+                        <img src="assets/pin.png" alt="" width="56" height="49">
+                    </button>
+                    <div class="pin-tip-card" id="pin-tip-card" role="tooltip">
+                        <p class="pin-tip-kicker">Quick tip</p>
+                        <p class="pin-tip-title">Pin it for every morning</p>
+                        <p class="pin-tip-body">Bookmark this calendar and start each day ready to plan.</p>
+                        <p class="pin-tip-shortcut">
+                            <kbd id="pin-shortcut-key">Ctrl</kbd>
+                            <span>+</span>
+                            <kbd>D</kbd>
+                            <span>to pin</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="calendar-header flex justify-between items-end mb-4 gap-3 shrink-0 pr-16">
+                    <div class="min-w-0">
+                        <h2 id="calendar-month-title" class="text-3xl font-black text-slate-800 tracking-tight"></h2>
+                        <p id="roadmap-label" class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Vision RoadMap 2026</p>
+                        <p id="year-theme-line" class="year-theme-line" hidden>Eclipse of the Century · World Stage 2027</p>
+                        <p id="bangla-date-line" class="bn-date-line"></p>
+                        <p id="arabic-date-line" class="bn-date-line ar-date-line"></p>
+                    </div>
+                    <div class="year-tabs flex items-center gap-1 p-1 rounded-2xl shrink-0" role="tablist" aria-label="Calendar year">
+                        <button type="button" class="year-tab active" data-year="2026" onclick="setYear(2026)" role="tab" aria-selected="true">2026</button>
+                        <button type="button" class="year-tab" data-year="2027" onclick="setYear(2027)" role="tab" aria-selected="false">2027</button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-7 mb-6 text-center text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                    <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-rose-400">Sat</div><div class="text-rose-400">Sun</div>
+                <div class="grid grid-cols-7 mb-3 text-center text-[10px] font-black text-slate-400 uppercase tracking-widest shrink-0">
+                    <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="dream-col">Sat</div><div class="dream-col">Sun</div>
+                </div>
+                <div class="day-legend shrink-0" aria-label="Day marks">
+                    <span><i class="swatch swatch-optional"></i>Optional</span>
+                    <span><i class="swatch swatch-gov"></i><span class="legend-bullet">•</span>Government</span>
+                    <span><i class="swatch swatch-obs"></i>Observance</span>
+                    <span><i class="swatch swatch-season"></i>Season</span>
+                    <span><i class="swatch swatch-dream"></i>Sat · Sun</span>
+                    <span><i class="swatch swatch-bday"></i>Birthday</span>
                 </div>
 
-                <div id="calendar-grid" class="calendar-grid flex-grow mb-8"></div>
+                <div id="calendar-grid" class="calendar-grid flex-grow mb-4"></div>
 
                 <!-- Sharing Glass Card -->
-                <div class="glass-panel flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <div class="glass-panel flex flex-col md:flex-row items-center justify-between gap-4 mb-4 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white rounded-2xl flex items-center justify-center shadow-sm">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         </div>
                         <div>
                             <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Hack of the Month</p>
                             <p id="hack-text" class="text-slate-800 font-bold text-sm leading-tight max-w-[200px]"></p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 relative">
+                    <div class="social-row flex items-center relative justify-center shrink-0">
                         <div id="copy-feedback">Copied!</div>
-                        <button onclick="share('whatsapp')" title="Share on WhatsApp" class="social-btn bg-[#25D366]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
-                        <button onclick="share('facebook')" title="Share on Facebook" class="social-btn bg-[#1877F2]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>
-                        <button onclick="share('linkedin')" title="Share on LinkedIn" class="social-btn bg-[#0077b5]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></button>
-                        <button onclick="share('messenger')" title="Share on Messenger" class="social-btn bg-[#0084FF]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.304 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.291 14.12l-3.058-3.268-5.965 3.268 6.556-6.953 3.12 3.268 5.903-3.268-6.556 6.953z"/></svg></button>
-                        <button onclick="copyLink()" title="Copy Link" class="social-btn bg-slate-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
+                        <button onclick="share('whatsapp')" title="Share on WhatsApp" class="social-btn bg-[#25D366]"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
+                        <button onclick="share('facebook')" title="Share on Facebook" class="social-btn bg-[#1877F2]"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>
+                        <button onclick="share('linkedin')" title="Share on LinkedIn" class="social-btn bg-[#0077b5]"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></button>
+                        <button onclick="share('messenger')" title="Share on Messenger" class="social-btn bg-[#0084FF]"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.304 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.291 14.12l-3.058-3.268-5.965 3.268 6.556-6.953 3.12 3.268 5.903-3.268-6.556 6.953z"/></svg></button>
+                        <button onclick="copyLink()" title="Copy Link" class="social-btn bg-slate-800"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                <div class="flex flex-col sm:flex-row gap-3 mt-auto shrink-0">
                     <a id="travel-link"
    href="#"
    target="_blank"
-   class="flex-grow py-5 bg-slate-900 text-white rounded-2xl text-center text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
+   class="flex-grow py-4 bg-slate-900 text-white rounded-2xl text-center text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
 </a>
-<!--                   <a id="cta-btn" href="#" target="_blank" class="flex-grow py-5 bg-slate-900 text-white rounded-2xl text-center text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all"></a> -->
-                    <div class="flex gap-2">
-                        <button onclick="changeMonth(-1)" class="w-14 h-14 bg-white shadow-sm border border-slate-200 rounded-2xl flex items-center justify-center hover:bg-slate-50 transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"/></svg></button>
-                        <button onclick="changeMonth(1)" class="w-14 h-14 bg-white shadow-sm border border-slate-200 rounded-2xl flex items-center justify-center hover:bg-slate-50 transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg></button>
+                    <div class="month-nav-row flex gap-2 shrink-0 items-center">
+                        <button onclick="changeMonth(-1)" class="month-nav-btn" aria-label="Previous month"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"/></svg></button>
+                        <button onclick="changeMonth(1)" class="month-nav-btn" aria-label="Next month"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg></button>
+                        <a href="https://buymeacoffee.com/biozedhosen" target="_blank" rel="noopener noreferrer" class="bmc-cup" title="Buy me a coffee" aria-label="Buy me a coffee">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 1 1 0 8h-1"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -283,100 +1766,891 @@
 
     <script>
     const calendarData = [
-        { name: "January", days: 31, start: 3, holidays: { 1: "NEW YEAR" }, local: "Sundarbans Expedition", intl: "Kyoto Temple Walk", bg: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200", hack: "Jan 2 (Fri) is a bridge day. Plan a 3-day retreat.", quote: "Success is the ability to go from one failure to another without loss of enthusiasm." },
-        { name: "February", days: 28, start: 6, holidays: { 4: "Barat DAY", 21: "LANGUAGE DAY" }, local: "Kushtia Baul Mela", intl: "Egyptian Pyramid Tour", bg: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=1200", hack: "Book Cairo tickets 4 weeks early for the best rates.", quote: "The only limit to our realization of tomorrow will be our doubts of today." },
-        { name: "March", days: 31, start: 6, holidays: { 17: "MUJIB BIRTHDAY", 26: "INDEPENDENCE" }, local: "Sreemangal Tea Tour", intl: "Hanoi Street Food", bg: "https://images.unsplash.com/photo-1718942900361-d01a1ee8d077?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=1200", hack: "Independence day falls on a Thursday. Request Friday off.", quote: "The future belongs to those who believe in the beauty of their dreams." },
-        { name: "April", days: 30, start: 2, holidays: { 14: "BOISHAKH" }, local: "Barisal Floating Market", intl: "Amsterdam Tulip Season", bg: "https://images.unsplash.com/photo-1559654194-53f5e1e1c401?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fEFtc3RlcmRhbSUyMFR1bGlwJTIwU2Vhc29ufGVufDB8fDB8fHww?w=1200", hack: "Pohela Boishakh mid-week means local city parades.", quote: "Don't count the days, make the days count." },
-        { name: "May", days: 31, start: 4, holidays: { 1: "MAY DAY" }, local: "Kuakata Beach Sunset", intl: "Bali Zen Retreat", bg: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200", hack: "May Day weekend is perfect for a coastal escape.", quote: "Your time is limited, so don't waste it living someone else's life." },
-        { name: "June", days: 30, start: 0, holidays: {}, local: "Sajek Cloud Watch", intl: "Swiss Alps Hiking", bg: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?w=1200", hack: "Off-season in Switzerland starts late June. High value.", quote: "Life is what happens when you're busy making other plans." },
-        { name: "July", days: 31, start: 2, holidays: {}, local: "Sylhet Rain Forest", intl: "Queenstown Winter", bg: "https://images.unsplash.com/photo-1507426462691-2162f8096a55?w=1200", hack: "NZ is winter now. Pack heavy for the south island.", quote: "Strive not to be a success, but rather to be of value." },
-        { name: "August", days: 31, start: 5, holidays: { 15: "MOURNING DAY" }, local: "Bagerhat Mosque City", intl: "Cape Town Coast", bg: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1200", hack: "Mourning day is Friday. A respectful weekend for reflection.", quote: "Everything you've ever wanted is on the other side of fear." },
-        { name: "September", days: 30, start: 1, holidays: {}, local: "Inani Coral Beach", intl: "Prague Old Town", bg: "https://images.unsplash.com/photo-1517322048470-653661d4943f?w=1200", hack: "Prague is stunning in early autumn. Walk the bridge at dawn.", quote: "The only way to do great work is to love what you do." },
-        { name: "October", days: 31, start: 3, holidays: {}, local: "Paharpur Ruins", intl: "Banff National Park", bg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200", hack: "Canada's fall colors peak mid-October. Book now.", quote: "Believe you can and you're halfway there." },
-        { name: "November", days: 30, start: 6, holidays: {}, local: "Chittagong Hill Tracts", intl: "Petra Night Magic", bg: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1200", hack: "Jordan weather is perfect for desert exploration.", quote: "You miss 100% of the shots you don't take." },
-        { name: "December", days: 31, start: 1, holidays: { 16: "VICTORY", 25: "XMAS" }, local: "Saint Martin Island", intl: "Oslo Northern Lights", bg: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200", hack: "Dec 16 is a Tuesday. Use Monday for a 4-day Victory break.", quote: "Winning isn't everything, but wanting to win is." }
-        ];
+        { name: "January", holidays: { 1: "NEW YEAR" }, local: "Sundarbans Expedition", intl: "Kyoto Temple Walk", localBg: "https://images.unsplash.com/photo-1612536090790-680138b3f2cd?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200", hack: "Jan 2 (Fri) is a bridge day. Plan a 3-day retreat.", quote: "The most honorable amongst the people are the most righteous amongst you", quoteBn: "মানুষের মধ্যে সবচেয়ে সম্মানিত তারাই যারা তোমাদের মধ্যে সবচেয়ে বেশি আল্লাহভীরু" },
+        { name: "February", holidays: { 4: "Barat DAY", 21: "LANGUAGE DAY" }, local: "Kushtia River Trails", intl: "Egyptian Pyramid Tour", localBg: "https://images.unsplash.com/photo-1604003782141-1375d489c57d?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=1200", hack: "Book Cairo tickets 4 weeks early for the best rates.", quote: "When your servant brings your food to you, if you do not ask him to join you, then at least ask him to take one or two handfuls, for he has suffered from its heat (while cooking it) and has taken pains to cook it nicely", quoteBn: "যখন তোমার খাদেম তোমার খাবার নিয়ে আসে, যদি তুমি তাকে সাথে খেতে না বল, তবে অন্তত এক-দুই মুঠো নিতে বল। কেননা সে এর গরম সহ্য করেছে এবং সুন্দর করে রান্না করতে কষ্ট করেছে" },
+        { name: "March", holidays: { 17: "MUJIB BIRTHDAY", 26: "INDEPENDENCE" }, local: "Sreemangal Tea Tour", intl: "Hanoi Street Food", localBg: "https://images.unsplash.com/photo-1671576310018-fad949c532ec?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200", hack: "Independence day falls on a Thursday. Request Friday off.", quote: "The worst among people is the double faced (person).", quoteBn: "মানুষের মধ্যে সবচেয়ে নিকৃষ্ট হলো দ্বিমুখী ব্যক্তি।" },
+        { name: "April", holidays: { 14: "BOISHAKH" }, local: "Barisal River Horizon", intl: "Amsterdam Tulip Season", localBg: "https://images.unsplash.com/photo-1608958435020-e8a7109ba809?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1559654194-53f5e1e1c401?w=1200", hack: "Pohela Boishakh mid-week means local city parades.", quote: "The signs of a hypocrite are three: Whenever he speaks, he tells a lie; and whenever he promises, he breaks his promise; and whenever he is entrusted, he betrays", quoteBn: "মুনাফিকের চিহ্ন তিনটি: যখন কথা বলে মিথ্যা বলে; যখন ওয়াদা করে ভঙ্গ করে; এবং যখন আমানত রাখা হয় খিয়ানত করে" },
+        { name: "May", holidays: { 1: "MAY DAY" }, local: "Kuakata Beach Sunset", intl: "Bali Zen Retreat", localBg: "https://images.unsplash.com/photo-1658139657766-3ba1adc5a010?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200", hack: "May Day weekend is perfect for a coastal escape.", quote: "The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger", quoteBn: "শক্তিশালী সে নয় যে মানুষকে বলে পরাজিত করে, বরং শক্তিশালী সে যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে" },
+        { name: "June", holidays: {}, local: "Sajek Cloud Watch", intl: "Swiss Alps Hiking", localBg: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?w=1200", hack: "Off-season in Switzerland starts late June. High value.", quote: "What destroyed the nations preceding you, was that if a noble amongst them stole, they would forgive him, and if a poor person amongst them stole, they would inflict legal punishment on him. By God, if Fatima, the daughter of Muhammad stole, I would cut off her hand", quoteBn: "তোমাদের পূর্ববর্তী জাতিগুলো ধ্বংস হয়েছিল এ কারণে যে, তাদের মধ্যে কোন সম্ভ্রান্ত ব্যক্তি চুরি করলে তারা তাকে ক্ষমা করত, আর দরিদ্র ব্যক্তি চুরি করলে তার উপর শাস্তি প্রয়োগ করত। আল্লাহর কসম, মুহাম্মদের কন্যা ফাতিমা যদি চুরি করত, আমি অবশ্যই তার হাত কেটে দিতাম" },
+        { name: "July", holidays: {}, local: "Sylhet Rain Forest", intl: "Queenstown Winter", localBg: "https://images.unsplash.com/photo-1671576467966-c6279438f63f?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1515254213860-3c480ebcd1bb?w=1200", hack: "NZ is winter now. Pack heavy for the south island.", quote: "No doubt, it is better for any one of you to cut a bundle of wood and carry it over his back rather than to ask someone", quoteBn: "নিঃসন্দেহে তোমাদের কারো জন্য কাঠের এক বোঝা কেটে পিঠে বহন করা উত্তম, চাওয়া-পাওয়ার চেয়ে" },
+        { name: "August", holidays: { 15: "MOURNING DAY" }, local: "Bagerhat Mosque City", intl: "Cape Town Coast", localBg: "https://images.unsplash.com/photo-1623153023911-a10bf28f5a0a?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1200", hack: "Mourning day is Friday. A respectful weekend for reflection.", quote: "Whoever believes in GOD and the Last Day, should not hurt his neighbor", quoteBn: "যে ব্যক্তি আল্লাহ ও শেষ দিবসের উপর ঈমান রাখে, সে যেন তার প্রতিবেশীকে কষ্ট না দেয়" },
+        { name: "September", holidays: {}, local: "Inani Coral Beach", intl: "Prague Old Town", localBg: "https://images.unsplash.com/photo-1658076796725-f8f36982af19?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1541849546-216549ae216d?w=1200", hack: "Prague is stunning in early autumn. Walk the bridge at dawn.", quote: "A lady was punished (with Hell fire) because of a cat which she had imprisoned till it died", quoteBn: "এক মহিলাকে একটি বিড়ালের কারণে শাস্তি দেওয়া হয়েছিল (জাহান্নামের আগুন দিয়ে), যাকে সে বন্দী করে রেখেছিল যতক্ষণ না সে মারা যায়" },
+        { name: "October", holidays: {}, local: "Paharpur Ruins", intl: "Banff National Park", localBg: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200", hack: "Canada's fall colors peak mid-October. Book now.", quote: "Beware of suspicion, for suspicion is the worst of false tales; and do not look for the others' faults and do not spy, and do not be jealous of one another, and do not desert (cut your relation with) one another, and do not hate one another; and O GOD's worshipers! Be brothers", quoteBn: "সন্দেহ থেকে সাবধান, কেননা সন্দেহ সবচেয়ে মিথ্যা কথা; অন্যের দোষ অনুসন্ধান করো না, গোয়েন্দাগিরি করো না, একে অপরের প্রতি হিংসা করো না, একে অপরের সাথে সম্পর্কচ্ছেদ করো না, একে অপরকে ঘৃণা করো না; এবং হে আল্লাহর বান্দারা! ভাই ভাই হয়ে যাও" },
+        { name: "November", holidays: {}, local: "Chittagong Hill Tracts", intl: "Petra Night Magic", localBg: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1200", hack: "Jordan weather is perfect for desert exploration.", quote: "Shall I inform you about the people of the Fire? They comprise every cruel, violent, proud and conceited person", quoteBn: "আমি কি তোমাদের জাহান্নামের অধিবাসীদের কথা বলব? তারা হলো প্রত্যেক নিষ্ঠুর, হিংস্র, অহংকারী ও দাম্ভিক ব্যক্তি" },
+        { name: "December", holidays: { 16: "VICTORY", 25: "XMAS" }, local: "Saint Martin Island", intl: "Oslo Northern Lights", localBg: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=80", intlBg: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200", hack: "Dec 16 is a Tuesday. Use Monday for a 4-day Victory break.", quote: "If the Hour (the day of Resurrection) is about to be established and one of you was holding a palm shoot, let him take advantage of even one second before the Hour is established to plant it", quoteBn: "যদি কিয়ামত কায়েম হতে থাকে আর তোমাদের কারো হাতে একটি খেজুরের চারা থাকে, তবে কিয়ামত কায়েম হওয়ার আগে সে এক মুহূর্তও কাজে লাগিয়ে সেটি রোপণ করুক" }
+    ];
 
-        const sdHolidays = {
-            January: [],
-            February: [4, 21],
-            March: [17, 19, 20, 21, 22, 23, 26],
-            April: [14],
-            May: [1, 26, 27, 28, 29, 30, 31], // fixed (no 32 in May)
-            June: [26],
-            July: [],
-            August: [5, 26],
-            September: [4],
-            October: [20, 21],
-            November: [],
-            December: [16, 25]
+    const extraQuotes = [
+        {
+            quote: "Give food to the hungry, Pay a visit to the sick and Set free the one in captivity",
+            quoteBn: "ক্ষুধার্তকে খাদ্য দাও, অসুস্থকে দেখতে যাও এবং বন্দীকে মুক্ত করো"
+        },
+        {
+            quote: "They said, \"What is the right of the road, O Allah's Apostle?\" He said, \"Lowering your gaze, refraining from harming others, returning greeting, and enjoining what is good, and forbidding what is evil\"",
+            quoteBn: "তাঁরা বললেন, \"হে আল্লাহর রাসূল, রাস্তার হক কী?\" তিনি বললেন, \"দৃষ্টি অবনত রাখা, অন্যকে কষ্ট না দেওয়া, সালামের জবাব দেওয়া, সৎকাজের আদেশ করা এবং অসৎকাজ থেকে নিষেধ করা\""
+        },
+        {
+            quote: "Shall I inform you about the people of Paradise? They comprise every obscure unimportant humble person, and if he takes GOD's oath that he will do that thing, GOD will fulfill his oath",
+            quoteBn: "আমি কি তোমাদের জান্নাতের অধিবাসীদের কথা বলব? তারা হলো প্রত্যেক অখ্যাত, নগণ্য, বিনয়ী ব্যক্তি; আর যদি সে আল্লাহর নামে শপথ করে যে সে কিছু করবে, আল্লাহ তার শপথ পূরণ করেন"
+        },
+        {
+            quote: "The believer is not he who eats his fill while his neighbor is hungry",
+            quoteBn: "মুমিন সে নয় যে নিজে পেট ভরে খায় অথচ তার প্রতিবেশী ক্ষুধার্ত থাকে"
+        },
+        {
+            quote: "If a believer plants a tree or sows seeds, and then a bird, or a person or an animal eats from it, it is regarded as a charity for him",
+            quoteBn: "যদি কোন মুমিন একটি গাছ রোপণ করে বা বীজ বোনে, অতঃপর তা থেকে পাখি বা মানুষ বা পশু খায়, তবে তা তার জন্য সদকা হিসেবে গণ্য হয়"
+        },
+        {
+            quote: "Whoever believes in GOD and the Last Day, should unite the bond of kinship",
+            quoteBn: "যে ব্যক্তি আল্লাহ ও শেষ দিবসের উপর ঈমান রাখে, সে যেন আত্মীয়তার বন্ধন অটুট রাখে"
+        },
+        {
+            quote: "All mankind is from Adam and Eve, a white has no superiority over black nor a black has any superiority over white except by piety and good action",
+            quoteBn: "সমস্ত মানবজাতি আদম ও হাওয়া থেকে এসেছে; শ্বেতাঙ্গের উপর কৃষ্ণাঙ্গের কোন শ্রেষ্ঠত্ব নেই, আর কৃষ্ণাঙ্গের উপর শ্বেতাঙ্গেরও নেই—কেবল তাকওয়া ও সৎকর্ম ছাড়া"
+        },
+        {
+            quote: "The food for two persons is sufficient for three, and the food of three persons is sufficient for four persons",
+            quoteBn: "দুই জনের খাবার তিন জনের জন্য যথেষ্ট, আর তিন জনের খাবার চার জনের জন্য যথেষ্ট"
+        },
+        {
+            quote: "When three persons are together, then no two of them should hold secret counsel excluding the third person",
+            quoteBn: "যখন তিনজন একত্র হয়, তখন দুইজন যেন তৃতীয়জনকে বাদ দিয়ে গোপন পরামর্শ না করে"
+        },
+        {
+            quote: "O boy! Mention the Name of GOD and eat with your right hand, and eat of the dish what is nearer to you.",
+            quoteBn: "হে বালক! আল্লাহর নাম স্মরণ করো এবং ডান হাত দিয়ে খাও, আর পাত্রের যে অংশ তোমার নিকটে তা থেকে খাও।"
+        },
+        {
+            quote: "The one who looks after a widow or a poor person is like a warrior who fights for GOD's Cause, or like him who performs prayers all the night and fasts all the day",
+            quoteBn: "যে ব্যক্তি বিধবা বা দরিদ্রের দেখাশোনা করে, সে আল্লাহর পথে যুদ্ধরত মুজাহিদের মতো, কিংবা যে সারা রাত নামাজ পড়ে ও সারা দিন রোজা রাখে তার মতো"
+        },
+        {
+            quote: "The biggest of the great sins is to join partners in worship with GOD, and to be undutiful to one's parents. And I warn you against giving a false statement",
+            quoteBn: "সবচেয়ে বড় গুনাহ হলো আল্লাহর সাথে শিরক করা এবং পিতা-মাতার অবাধ্য হওয়া। আর আমি তোমাদের মিথ্যা সাক্ষ্য দেওয়া থেকে সতর্ক করছি"
+        },
+        {
+            quote: "Be careful of wasting water even if you are at a flowing river",
+            quoteBn: "পানি অপচয় করা থেকে সাবধান—এমনকি তুমি প্রবাহমান নদীর পাশে থাকলেও"
+        },
+        {
+            quote: "Whatever you spend for the family will be considered a charity for you, even the mouthful of food you put in the mouth of your wife.",
+            quoteBn: "পরিবারের জন্য যা কিছু খরচ করবে তা তোমার জন্য সদকা হিসেবে গণ্য হবে—এমনকি স্ত্রীর মুখে যে গ্রাসটি তুলে দাও তাও"
+        },
+        {
+            quote: "Whoever believes in GOD and the Last Day, should serve his guest generously",
+            quoteBn: "যে ব্যক্তি আল্লাহ ও শেষ দিবসের উপর ঈমান রাখে, সে যেন তার অতিথির সেবা উদারভাবে করে"
+        },
+        {
+            quote: "One who makes efforts (for earning to be spent) on a widow and the destitute is like a striver in the cause of GOD, He is like one who constantly stands for prayer and observes fast without breaking it",
+            quoteBn: "যে ব্যক্তি বিধবা ও অভাবীদের জন্য উপার্জনের চেষ্টা করে, সে আল্লাহর পথে চেষ্টাশীলের মতো; সে অবিরাম নামাজরত ও নিরবচ্ছিন্ন রোজাদারের মতো"
+        },
+        {
+            quote: "Whoever does not give up false statements, and evil deeds, and speaking bad words to others, GOD is not in need of his leaving his food and drink (in Fasting)",
+            quoteBn: "যে ব্যক্তি মিথ্যা কথা, মন্দ কাজ এবং অন্যের প্রতি খারাপ কথা বলা ত্যাগ করে না, আল্লাহর তার খাবার-পানি ত্যাগের (রোজার) কোন প্রয়োজন নেই"
+        },
+        {
+            quote: "GOD has forbidden you (1) to be undutiful to your mothers (2) to withhold (what you should give) (3) demand (what you do not deserve)",
+            quoteBn: "আল্লাহ তোমাদের নিষেধ করেছেন: (১) মায়ের অবাধ্য হতে (২) যা দেওয়া উচিত তা আটকে রাখতে (৩) যা পাওয়ার যোগ্য নও তা দাবি করতে"
+        },
+        {
+            quote: "Removing harmful things from the road is an act of charity",
+            quoteBn: "রাস্তা থেকে ক্ষতিকর বস্তু সরিয়ে দেওয়া একটি সদকা"
+        },
+        {
+            quote: "A man used to give loans to the people and used to say to his servant, 'If the debtor is poor, forgive him, so that GOD may forgive us.' So when he met GOD (after his death), GOD forgave him",
+            quoteBn: "এক ব্যক্তি মানুষকে ঋণ দিত এবং তার খাদেমকে বলত, 'যদি ঋণগ্রহীতা দরিদ্র হয়, তাকে ক্ষমা করে দাও, যাতে আল্লাহ আমাদের ক্ষমা করেন।' অতঃপর যখন সে আল্লাহর সাথে মিলিত হল (মৃত্যুর পর), আল্লাহ তাকে ক্ষমা করলেন"
+        },
+        {
+            quote: "While a dog was going round a well and was about to die of thirst, an Israeli prostitute saw it and took off her shoe and watered it. So GOD forgave her because of that good deed",
+            quoteBn: "এক কুকুর কূপে ঘুরছিল এবং তৃষ্ণায় মরতে বসেছিল; এক ইসরাইলি ব্যভিচারিণী তা দেখে জুতা খুলে তাকে পানি পান করাল। সেই সৎকর্মের কারণে আল্লাহ তাকে ক্ষমা করলেন"
+        },
+        {
+            quote: "The person who severs the bond of kinship will not enter Paradise.",
+            quoteBn: "যে ব্যক্তি আত্মীয়তার বন্ধন ছিন্ন করে, সে জান্নাতে প্রবেশ করবে না।"
+        },
+        {
+            quote: "Falsehood leads to wickedness, and wickedness leads to the Hell Fire",
+            quoteBn: "মিথ্যা পাপের দিকে নিয়ে যায়, আর পাপ জাহান্নামের আগুনের দিকে নিয়ে যায়"
+        },
+        {
+            quote: "A man asked the Prophet, \"What Islamic traits are the best?\" The Prophet said, \"Feed the people, and greet those whom you know and those whom you do not know\"",
+            quoteBn: "এক ব্যক্তি নবীকে জিজ্ঞাসা করলেন, \"ইসলামের কোন অভ্যাসগুলো সর্বোত্তম?\" নবী বললেন, \"মানুষকে খাওয়ানো, এবং যাদেরকে চেনো ও যাদেরকে চেনো না সবাইকে সালাম দেওয়া\""
+        },
+        {
+            quote: "Nobody has ever eaten a better meal than that which one has earned by working with one's own hands",
+            quoteBn: "নিজ হাতে উপার্জিত খাবারের চেয়ে উত্তম কোন খাবার কেউ কখনো খায়নি"
+        },
+        {
+            quote: "If supper is served and the Iqama for prayer is proclaimed, start with your supper first",
+            quoteBn: "যদি রাতের খাবার পরিবেশন করা হয় এবং নামাজের ইকামত হয়ে যায়, তবে আগে তোমার খাবার শুরু করো"
+        },
+        {
+            quote: "May GOD's mercy be on him who is lenient in his buying, selling, and in demanding back his money.",
+            quoteBn: "আল্লাহর রহমত তার উপর যিনি কেনা-বেচায় এবং টাকা ফেরত চাওয়ার ক্ষেত্রে নম্র থাকেন।"
+        },
+        {
+            quote: "Whoever believes in GOD and the Last Day, should talk what is good or keep quiet",
+            quoteBn: "যে ব্যক্তি আল্লাহ ও শেষ দিবসের উপর ঈমান রাখে, সে যেন ভালো কথা বলে নয়তো চুপ থাকে"
+        }
+    ];
+
+    const quoteBank = [
+        ...calendarData.map(m => ({ quote: m.quote, quoteBn: m.quoteBn })),
+        ...extraQuotes
+    ];
+
+    const sdHolidays = {
+        January: {},
+        February: {
+            4: "Shab-e-Barat",
+            21: "Language Martyrs' Day"
+        },
+        March: {
+            17: "Mujib's Birthday",
+            19: "Shab-e-Qadr / Eid Holiday",
+            20: "Jumatul Bida / Eid Holiday",
+            21: "Eid-ul-Fitr",
+            22: "Eid-ul-Fitr Holiday",
+            23: "Eid-ul-Fitr Holiday",
+            26: "Independence Day"
+        },
+        April: {
+            14: "Pohela Boishakh"
+        },
+        May: {
+            1: "May Day",
+            26: "Eid-ul-Azha / Summer Vacation",
+            27: "Eid-ul-Azha / Summer Vacation",
+            28: "Eid-ul-Azha / Summer Vacation",
+            29: "Eid-ul-Azha / Summer Vacation",
+            30: "Eid-ul-Azha / Summer Vacation",
+            31: "Eid-ul-Azha / Summer Vacation"
+        },
+        June: {
+            26: "Half-yearly Break"
+        },
+        July: {},
+        August: {
+            5: "Ashura",
+            26: "Janmashtami"
+        },
+        September: {
+            4: "Eid-e-Miladunnabi"
+        },
+        October: {
+            20: "Durga Puja",
+            21: "Bijoya Dashami"
+        },
+        November: {},
+        December: {
+            16: "Victory Day",
+            25: "Christmas Day"
+        }
+    };
+
+    // Bangladesh 2027 from timeanddate.com (country 233). Lunar dates are marked tentative there.
+    // World days follow the year's defining trips: Asian Cup, Expo 2027, Women's World Cup,
+    // the 2 Aug eclipse of the century, and the cricket, rugby, and basketball world cups.
+    const calendar2027 = {
+        January: {
+            holidays: { 24: "BARAT" },
+            holidayNotes: { 24: "Shab-e-Barat (tentative) · Government holiday" },
+            sd: {
+                1: "New Year's Day (optional)",
+                6: "Shab-e-Meraj (tentative, optional)"
+            },
+            observance: { 10: "HOMECOME" },
+            observanceNotes: { 10: "Bangabandhu Homecoming Day · Observance" },
+            season: {},
+            seasonNotes: {},
+            world: { 7: "ASIAN CUP" },
+            worldNotes: { 7: "AFC Asian Cup opens in Saudi Arabia" },
+            intl: "Jeddah Asian Cup",
+            intlBg: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1200",
+            hack: "New Year is Friday (optional). The Asian Cup opens in Saudi Arabia on Jan 7."
+        },
+        February: {
+            holidays: { 21: "LANGUAGE" },
+            holidayNotes: { 21: "Language Martyrs' Day · Government holiday" },
+            sd: {
+                10: "Ash Wednesday (optional)",
+                11: "Saraswati Puja (optional)",
+                20: "Maghi Purnima (optional)"
+            },
+            observance: {
+                8: "RAMADAN",
+                14: "VALENTINE"
+            },
+            observanceNotes: {
+                8: "Ramadan start (tentative) · Observance",
+                14: "Valentine's Day · Observance"
+            },
+            season: {},
+            seasonNotes: {},
+            world: { 6: "GOAT YEAR" },
+            worldNotes: { 6: "Chinese New Year — Year of the Goat" },
+            intl: "Shanghai Goat New Year",
+            intlBg: "https://images.unsplash.com/photo-1545893835-abaa50cbe628?w=1200",
+            hack: "Language Day is Sunday. Year of the Goat begins Feb 6. Ramadan starts Feb 8 (tentative)."
+        },
+        March: {
+            holidays: {
+                5: "JUMATUL",
+                7: "QADR",
+                8: "EID FITR",
+                9: "EID FITR",
+                10: "EID FITR",
+                11: "EID FITR",
+                12: "EID FITR",
+                26: "INDEPENDENCE"
+            },
+            holidayNotes: {
+                5: "Jumatul Bidah (tentative) · Government holiday",
+                7: "Shab-e-Qadr (tentative) · Government holiday",
+                8: "Eid ul-Fitr holiday (tentative) · Government holiday",
+                9: "Eid ul-Fitr holiday (tentative) · Government holiday",
+                10: "Eid ul-Fitr (tentative) · Government holiday",
+                11: "Eid ul-Fitr holiday (tentative) · Government holiday",
+                12: "Eid ul-Fitr holiday (tentative) · Government holiday",
+                26: "Independence Day · Government holiday. Also Good Friday (optional)."
+            },
+            sd: {
+                6: "Maha Shivaratri (optional)",
+                13: "Eid ul-Fitr holiday (optional)",
+                22: "Holi (optional)",
+                25: "Maundy Thursday (optional)",
+                27: "Holy Saturday (optional)",
+                28: "Easter Day (optional)",
+                29: "Easter Monday (optional)"
+            },
+            observance: { 2: "FLAG DAY" },
+            observanceNotes: { 2: "National Flag Day · Observance" },
+            season: { 21: "EQUINOX" },
+            seasonNotes: { 21: "March Equinox · Season · spring begins in Dhaka at 2:24 am" },
+            world: {},
+            worldNotes: {},
+            intl: "Hanoi Street Food",
+            intlBg: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200",
+            hack: "Eid-ul-Fitr is Wed 10 Mar, with holidays 8–12 Mar (tentative). Independence Day is Friday."
+        },
+        April: {
+            holidays: { 14: "BOISHAKH" },
+            holidayNotes: { 14: "Bengali New Year · Government holiday" },
+            sd: {
+                4: "Harichand Tagore (optional)",
+                13: "Chaitra Sankranti (optional)"
+            },
+            observance: {},
+            observanceNotes: {},
+            season: {},
+            seasonNotes: {},
+            world: {},
+            worldNotes: {},
+            intl: "Amsterdam Tulip Season",
+            intlBg: "https://images.unsplash.com/photo-1559654194-53f5e1e1c401?w=1200",
+            hack: "Pohela Boishakh is Wednesday. Chaitra Sankranti is the day before."
+        },
+        May: {
+            holidays: {
+                1: "MAY DAY",
+                15: "EID ADHA",
+                16: "EID ADHA",
+                17: "EID ADHA",
+                18: "EID ADHA",
+                19: "EID ADHA",
+                20: "EID ADHA"
+            },
+            holidayNotes: {
+                1: "May Day · Government holiday",
+                15: "Eid al-Adha holiday (tentative) · Government holiday",
+                16: "Eid al-Adha holiday (tentative) · Government holiday",
+                17: "Eid al-Adha (tentative) · Government holiday",
+                18: "Eid al-Adha holiday (tentative) · Government holiday",
+                19: "Eid al-Adha holiday (tentative) · Government holiday",
+                20: "Eid al-Adha holiday (tentative) · Government holiday"
+            },
+            sd: {},
+            observance: { 9: "MOTHERS" },
+            observanceNotes: { 9: "Mothers' Day · Observance" },
+            season: {},
+            seasonNotes: {},
+            world: {},
+            worldNotes: {},
+            intl: "Belgrade Expo 2027",
+            intlBg: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1200",
+            hack: "Eid al-Adha is Mon 17 May (holidays 15–20, tentative). Expo 2027 opens in Belgrade on May 15."
+        },
+        June: {
+            holidays: { 16: "ASHURA" },
+            holidayNotes: { 16: "Ashura (tentative) · Government holiday" },
+            sd: {},
+            observance: {
+                6: "MUHARRAM",
+                20: "FATHERS"
+            },
+            observanceNotes: {
+                6: "Muharram · Observance",
+                20: "Fathers' Day · Observance"
+            },
+            season: { 21: "SOLSTICE" },
+            seasonNotes: { 21: "June Solstice · Season · summer begins in Dhaka at 8:10 pm" },
+            world: { 24: "WWC OPEN" },
+            worldNotes: { 24: "FIFA Women's World Cup opens in Brazil" },
+            intl: "Rio Women's World Cup",
+            intlBg: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1200",
+            hack: "Ashura is Wednesday (tentative). The Women's World Cup opens in Rio on Jun 24."
+        },
+        July: {
+            holidays: { 1: "BANK DAY" },
+            holidayNotes: { 1: "July 1 Bank Holiday" },
+            sd: { 30: "Akhari Chahar Somba (tentative, optional)" },
+            world: { 25: "WWC FINAL" },
+            worldNotes: { 25: "FIFA Women's World Cup final at the Maracanã, Rio" },
+            intl: "Maracanã Final Night",
+            intlBg: "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?w=1200",
+            hack: "Jul 1 is a Thursday bank holiday. The Women's World Cup final is Sunday, Jul 25."
+        },
+        August: {
+            holidays: {
+                5: "UPRISING",
+                15: "MILAD",
+                25: "JANMA"
+            },
+            holidayNotes: {
+                5: "Student-People Uprising Day · Government holiday",
+                15: "Eid-e-Milad-un Nabi (tentative) · Government holiday",
+                25: "Janmashtami · Government holiday"
+            },
+            sd: {},
+            world: { 2: "ECLIPSE" },
+            worldNotes: { 2: "Eclipse of the century — longest totality near Luxor, 6 min 23 sec" },
+            intl: "Luxor Eclipse Century",
+            intlBg: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=1200",
+            hack: "Aug 2 is the eclipse of the century near Luxor. Uprising Day is Thursday. Milad is Sunday."
+        },
+        September: {
+            holidays: {},
+            holidayNotes: {},
+            sd: {
+                13: "Fateha-i-Yajdaham (tentative, optional)",
+                30: "Mahalaya (optional)"
+            },
+            observance: {},
+            observanceNotes: {},
+            season: { 23: "EQUINOX" },
+            seasonNotes: { 23: "September Equinox · Season · autumn begins in Dhaka at 12:01 pm" },
+            world: { 12: "HOOPS" },
+            worldNotes: { 12: "FIBA Basketball World Cup final in Lusail, Qatar" },
+            intl: "Lusail Basketball Final",
+            intlBg: "https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1200",
+            hack: "No government holiday this month. The basketball World Cup final is Sep 12 in Lusail."
+        },
+        October: {
+            holidays: { 9: "NAVAMI", 10: "DURGA" },
+            holidayNotes: {
+                9: "Maha Navami · Government holiday",
+                10: "Durga Puja · Government holiday"
+            },
+            sd: {
+                7: "Saptami (optional)",
+                8: "Ashtami (optional)",
+                14: "Lakshmi Puja (optional)",
+                28: "Sri Shayama Puja (optional)"
+            },
+            observance: { 31: "HALLOWEEN" },
+            observanceNotes: { 31: "Halloween · Observance" },
+            season: {},
+            seasonNotes: {},
+            world: { 1: "RUGBY", 2: "CRICKET" },
+            worldNotes: {
+                1: "Rugby World Cup opens in Perth, Australia",
+                2: "ICC Men's Cricket World Cup opens. Bangladesh are in Group B."
+            },
+            intl: "Cape Town Cricket Cup",
+            intlBg: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1200",
+            hack: "Cricket World Cup opens Oct 2 — Bangladesh are in Group B. Durga Puja is Sunday, Oct 10."
+        },
+        November: {
+            holidays: { 7: "SOLIDARITY" },
+            holidayNotes: { 7: "National Revolution and Solidarity Day · Government holiday" },
+            sd: {},
+            world: { 13: "RUGBY FINAL", 21: "CWC FINAL" },
+            worldNotes: {
+                13: "Rugby World Cup final in Sydney",
+                21: "ICC Men's Cricket World Cup final in Johannesburg"
+            },
+            intl: "Johannesburg WC Final",
+            intlBg: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?w=1200",
+            hack: "Solidarity Day is Sunday. The Cricket World Cup final is Nov 21 in Johannesburg."
+        },
+        December: {
+            holidays: { 16: "VICTORY", 25: "XMAS", 31: "NYE" },
+            holidayNotes: {
+                16: "Victory Day · Government holiday",
+                25: "Christmas Day · Government holiday",
+                31: "New Year's Eve · Bank holiday"
+            },
+            sd: {
+                24: "Christmas Eve (optional)",
+                26: "Boxing Day · Shab-e-Meraj (tentative, optional)"
+            },
+            observance: {},
+            observanceNotes: {},
+            season: { 22: "SOLSTICE" },
+            seasonNotes: { 22: "December Solstice · Season · winter begins in Dhaka at 8:42 am" },
+            world: {},
+            worldNotes: {},
+            intl: "Oslo Northern Lights",
+            intlBg: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200",
+            hack: "Victory Day is Thursday. Christmas is Saturday. New Year's Eve is a bank holiday."
+        }
+    };
+
+    function getMonthView() {
+        const base = calendarData[currentMonthIdx];
+        if (currentYear !== 2027) {
+            return {
+                ...base,
+                sd: sdHolidays[base.name] || {},
+                world: {},
+                holidayNotes: {},
+                worldNotes: {},
+                observance: {},
+                observanceNotes: {},
+                season: {},
+                seasonNotes: {}
+            };
+        }
+        const extra = calendar2027[base.name] || {};
+        return {
+            ...base,
+            holidays: extra.holidays || {},
+            sd: extra.sd || {},
+            world: extra.world || {},
+            holidayNotes: extra.holidayNotes || {},
+            worldNotes: extra.worldNotes || {},
+            observance: extra.observance || {},
+            observanceNotes: extra.observanceNotes || {},
+            season: extra.season || {},
+            seasonNotes: extra.seasonNotes || {},
+            intl: extra.intl || base.intl,
+            intlBg: extra.intlBg || base.intlBg,
+            hack: extra.hack || base.hack
+        };
+    }
+
+    const BN_MONTHS = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const AR_MONTHS_BN = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ্জ'];
+    const AR_MONTHS_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+    const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    function toBengaliNum(n) {
+        return String(n).replace(/\d/g, d => BN_DIGITS[d]);
+    }
+
+    function toArabicNum(n) {
+        return String(n).replace(/\d/g, d => AR_DIGITS[d]);
+    }
+
+    function isGregorianLeap(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    function toHijriDate(date) {
+        let day, month, year;
+        try {
+            const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+                day: 'numeric',
+                month: 'numeric',
+                year: 'numeric'
+            }).formatToParts(date);
+            const get = type => Number(parts.find(p => p.type === type)?.value || 0);
+            day = get('day');
+            month = get('month'); // 1-12
+            year = get('year');
+        } catch (_) {
+            // Kuwaiti / tabular fallback
+            const gDay = date.getDate();
+            let m = date.getMonth() + 1;
+            let y = date.getFullYear();
+            if (m < 3) { y -= 1; m += 12; }
+            const a = Math.floor(y / 100);
+            const b = 2 - a + Math.floor(a / 4);
+            const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + gDay + b - 1524;
+            const epochastro = 1948084;
+            const iyear = 10631 / 30;
+            const shift1 = 8.01 / 60;
+            let z = jd - epochastro;
+            const cyc = Math.floor(z / 10631);
+            z -= 10631 * cyc;
+            const j = Math.floor((z - shift1) / iyear);
+            year = 30 * cyc + j;
+            z -= Math.floor(j * iyear + shift1);
+            month = Math.floor((z + 28.5001) / 29.5);
+            if (month === 13) month = 12;
+            day = z - Math.floor(29.5001 * month - 29);
+        }
+
+        const monthIdx = Math.max(0, Math.min(11, month - 1));
+        return {
+            year,
+            month: monthIdx,
+            day,
+            monthNameBn: AR_MONTHS_BN[monthIdx],
+            monthNameAr: AR_MONTHS_AR[monthIdx],
+            lineBn: `এবং ${AR_MONTHS_BN[monthIdx]} মাসের ${toBengaliNum(day)} তারিখ`,
+            lineAr: `اليوم ${toArabicNum(day)} ${AR_MONTHS_AR[monthIdx]} ${toArabicNum(year)} هـ`
+        };
+    }
+
+    // Bangladesh Bangla calendar (fixed month lengths; Falgun +1 in Gregorian leap years)
+    function toBanglaDate(date) {
+        const y = date.getFullYear();
+        const m = date.getMonth(); // 0-11
+        const d = date.getDate();
+        const leap = isGregorianLeap(y);
+
+        const dayOfYear = (yy, mm, dd) => {
+            const start = new Date(yy, 0, 0);
+            const cur = new Date(yy, mm, dd);
+            return Math.floor((cur - start) / 86400000);
         };
 
-    // Get current date from system (Simulation: Jan 8, 2026 based on prompt)
-    const todaySystem = new Date();
-    // Using Jan 8, 2026 for the preview consistency
-    const is2026 = todaySystem.getFullYear() === 2026;
-    const today = is2026 ? todaySystem : new Date("2026-01-08"); 
+        const lengths = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, leap ? 31 : 30, 30];
 
-    let currentMonthIdx = today.getMonth();
+        let banglaYear, banglaMonth, banglaDay;
+
+        if (m > 3 || (m === 3 && d >= 14)) {
+            banglaYear = y - 593;
+            const doy = dayOfYear(y, m, d);
+            const boishakhStart = dayOfYear(y, 3, 14);
+            let offset = doy - boishakhStart;
+            banglaMonth = 0;
+            while (offset >= lengths[banglaMonth]) {
+                offset -= lengths[banglaMonth];
+                banglaMonth++;
+            }
+            banglaDay = offset + 1;
+        } else {
+            banglaYear = y - 594;
+            if (m === 0 && d < 14) {
+                // Poush: Dec 15 – Jan 13
+                banglaMonth = 8;
+                banglaDay = d + 17;
+            } else if ((m === 0 && d >= 14) || (m === 1 && d < 13)) {
+                banglaMonth = 9; // Magh: Jan 14 – Feb 12
+                banglaDay = m === 0 ? d - 13 : d + 18;
+            } else if ((m === 1 && d >= 13) || (m === 2 && d < 15)) {
+                banglaMonth = 10; // Falgun: Feb 13 – Mar 14
+                banglaDay = m === 1 ? d - 12 : d + (leap ? 17 : 16);
+            } else if (m === 2) {
+                banglaMonth = 11; // Choitro: Mar 15 – Mar 31
+                banglaDay = d - 14;
+            } else {
+                banglaMonth = 11; // Choitro: Apr 1 – Apr 13
+                banglaDay = d + 17;
+            }
+        }
+
+        return {
+            year: banglaYear,
+            month: banglaMonth,
+            day: banglaDay,
+            monthName: BN_MONTHS[banglaMonth],
+            line: `আজ বাংলা ${BN_MONTHS[banglaMonth]} মাসের ${toBengaliNum(banglaDay)} তারিখ`
+        };
+    }
+
+    function getMonthMeta(year, monthIdx) {
+        const days = new Date(year, monthIdx + 1, 0).getDate();
+        const jsDay = new Date(year, monthIdx, 1).getDay(); // 0 Sun
+        const start = (jsDay + 6) % 7; // Mon-first
+        return { days, start };
+    }
+
+    const todaySystem = new Date();
+    const systemYear = todaySystem.getFullYear();
+    const today = (systemYear === 2026 || systemYear === 2027)
+        ? todaySystem
+        : new Date(systemYear > 2027 ? '2027-01-01' : '2026-01-08');
+
+    let currentYear = (today.getFullYear() === 2027) ? 2027 : 2026;
+    let currentMonthIdx = (today.getFullYear() === currentYear) ? today.getMonth() : 0;
+    let heroFocus = 'local';
+    let quoteLang = 'en';
+    let quoteIdx = currentMonthIdx;
+
+    function setQuoteLang(lang) {
+        quoteLang = lang === 'bn' ? 'bn' : 'en';
+        document.querySelectorAll('.quote-lang-btn').forEach(btn => {
+            const active = btn.dataset.lang === quoteLang;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        updateQuoteDisplay();
+    }
+
+    function slideQuote(delta) {
+        quoteIdx = (quoteIdx + delta + quoteBank.length) % quoteBank.length;
+        const quoteEl = document.getElementById('creator-quote');
+        quoteEl.classList.add('is-fading');
+        window.setTimeout(() => {
+            updateQuoteDisplay();
+            quoteEl.classList.remove('is-fading');
+        }, 160);
+    }
+
+    function updateQuoteDisplay() {
+        const item = quoteBank[quoteIdx] || quoteBank[0];
+        const quoteEl = document.getElementById('creator-quote');
+        const authorEl = document.getElementById('creator-quote-author');
+        const counterEl = document.getElementById('quote-counter');
+        const isBn = quoteLang === 'bn';
+        const text = isBn ? (item.quoteBn || item.quote) : item.quote;
+        quoteEl.classList.toggle('is-bn', isBn);
+        quoteEl.innerText = `"${text}"`;
+        authorEl.innerText = isBn ? '― হজরত মুহাম্মদ (সা.)' : '― Prophet Mohammad';
+        if (counterEl) counterEl.innerText = `${quoteIdx + 1} / ${quoteBank.length}`;
+    }
+
+    function setHeroFocus(focus) {
+        heroFocus = focus === 'global' ? 'global' : 'local';
+        const localCard = document.getElementById('local-focus-card');
+        const globalCard = document.getElementById('global-focus-card');
+
+        localCard.classList.toggle('active-local', heroFocus === 'local');
+        globalCard.classList.toggle('active-global', heroFocus === 'global');
+        localCard.setAttribute('aria-pressed', heroFocus === 'local' ? 'true' : 'false');
+        globalCard.setAttribute('aria-pressed', heroFocus === 'global' ? 'true' : 'false');
+        updateSharedBg();
+    }
+
+    function updateSharedBg() {
+        const month = getMonthView();
+        const bg = document.getElementById('shared-bg');
+        if (!bg || !month) return;
+        const url = heroFocus === 'global' ? month.intlBg : month.localBg;
+        bg.style.backgroundImage = `url('${url}')`;
+    }
 
     function updateLiveDate() {
         const options = { month: 'short', day: 'numeric', year: 'numeric' };
         document.getElementById('live-date').innerText = today.toLocaleDateString('en-US', options);
+        const bn = toBanglaDate(today);
+        const ar = toHijriDate(today);
+        document.getElementById('bangla-date-chip').innerText = bn.line;
+        document.getElementById('arabic-date-chip').innerText = ar.lineBn;
+        document.getElementById('bangla-date-line').innerText = `${bn.line} · ${toBengaliNum(bn.year)} বঙ্গাব্দ`;
+        document.getElementById('arabic-date-line').innerText = `${ar.lineBn} · ${toBengaliNum(ar.year)} হিজরি`;
     }
 
+    function initAnalogTicks() {
+        const clock = document.getElementById('analog-clock');
+        for (let i = 0; i < 12; i++) {
+            const tick = document.createElement('div');
+            tick.className = 'tick major';
+            tick.style.transform = `rotate(${i * 30}deg)`;
+            clock.appendChild(tick);
+        }
+    }
+
+    function updateClock() {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        const hourDeg = ((h % 12) + m / 60) * 30;
+        const minuteDeg = (m + s / 60) * 6;
+        const secondDeg = s * 6;
+
+        document.getElementById('hour-hand').style.transform = `rotate(${hourDeg}deg)`;
+        document.getElementById('minute-hand').style.transform = `rotate(${minuteDeg}deg)`;
+        document.getElementById('second-hand').style.transform = `rotate(${secondDeg}deg)`;
+
+        const hh = String(h).padStart(2, '0');
+        const mm = String(m).padStart(2, '0');
+        const ss = String(s).padStart(2, '0');
+        document.getElementById('digital-clock').innerHTML = `${hh}<span>:</span>${mm}<span>:</span>${ss}`;
+        document.getElementById('digital-clock-ampm').innerText = h >= 12 ? 'PM · Local' : 'AM · Local';
+    }
+
+    function updateYearUI() {
+        const is2027 = currentYear === 2027;
+        document.querySelector('.main-card')?.classList.toggle('theme-2027', is2027);
+        document.getElementById('roadmap-label').innerText = `Vision RoadMap ${currentYear}`;
+        const themeLine = document.getElementById('year-theme-line');
+        if (themeLine) {
+            themeLine.hidden = !is2027;
+            themeLine.textContent = 'Eclipse of the Century · World Stage 2027';
+        }
+        document.querySelectorAll('.year-tab').forEach(btn => {
+            const active = Number(btn.dataset.year) === currentYear;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+    }
+
+    const birthdays = {
+        January: {
+            8: { label: "SIUM", note: "Happy Birthday, Sium Vai!" },
+            26: { label: "FAHIM", note: "Happy Birthday, Fahim" }
+        },
+        March: {
+            9: { label: "SAKIB", note: "Happy Birthday bhai Nazmus Sakib" }
+        },
+        June: {
+            6: { label: "SIZAN", note: "Happy Birthday, Khalid Sizan" }
+        },
+        September: {
+            5: { label: "SHOAIB", note: "Happy Birthday, Shoaib Vaiya" }
+        },
+        November: {
+            20: { label: "BIO & ASIK", note: "Happy Birthday, Biozed & Asik" }
+        },
+        December: {
+            15: { label: "SHAHRIA", note: "Happy Birthday, Shahria bhai" },
+            31: { label: "LIMON", note: "Happy Birthday, Limon" }
+        }
+    };
+
     function renderCalendar() {
-        const month = calendarData[currentMonthIdx];
-        
-        // Update Left Side
-        document.getElementById('hero-side').style.backgroundImage = `url('${month.bg}')`;
-        document.getElementById('creator-quote').innerText = `"${month.quote}"`;
+        const month = getMonthView();
+        const { days, start } = getMonthMeta(currentYear, currentMonthIdx);
+
+        setHeroFocus(heroFocus);
+
+        quoteIdx = currentMonthIdx;
+        updateQuoteDisplay();
         document.getElementById('month-name').innerText = month.name;
         document.getElementById('local-title').innerText = month.local;
         document.getElementById('intl-title').innerText = month.intl;
         document.getElementById('hack-text').innerText = month.hack;
-        // document.getElementById('cta-btn').innerText = `RESERVE ${month.name.toUpperCase()} FLIGHTS`;
-      const link = document.getElementById('travel-link');
 
-link.innerText = `RESERVE ${month.intl.toUpperCase()}`;
-link.href = `https://travelarii.com/search-results?location=${encodeURIComponent(month.intl)}`;
+        const link = document.getElementById('travel-link');
+        link.innerText = `RESERVE ${month.intl.toUpperCase()}`;
+        link.href = `https://travelarii.com/search-results?location=${encodeURIComponent(month.intl)}`;
         document.getElementById('calendar-month-title').innerText = month.name;
 
-        // Update Grid
+        updateYearUI();
+
         const grid = document.getElementById('calendar-grid');
         grid.innerHTML = '';
 
-        // Fill empty starting days
-        for (let i = 0; i < month.start; i++) {
+        for (let i = 0; i < start; i++) {
             grid.appendChild(Object.assign(document.createElement('div'), { className: 'day-box empty opacity-0' }));
         }
 
-        // Fill dates
-        for (let d = 1; d <= month.days; d++) {
-            const dayOfWeek = (month.start + d - 1) % 7;
-            const isToday = (currentMonthIdx === today.getMonth() && d === today.getDate());
-            
+        for (let d = 1; d <= days; d++) {
+            const dayOfWeek = (start + d - 1) % 7;
+            const isToday = (
+                currentYear === today.getFullYear() &&
+                currentMonthIdx === today.getMonth() &&
+                d === today.getDate()
+            );
+
             const div = document.createElement('div');
+            const sdTitle = month.sd[d] || '';
+            const govtTitle = month.holidays[d] || '';
+            const worldTitle = month.world[d] || '';
+            const govtNote = month.holidayNotes[d] || '';
+            const observanceTitle = (month.observance && month.observance[d]) || '';
+            const observanceNote = (month.observanceNotes && month.observanceNotes[d]) || observanceTitle;
+            const seasonTitle = (month.season && month.season[d]) || '';
+            const seasonNote = (month.seasonNotes && month.seasonNotes[d]) || seasonTitle;
+            const isOptional = /optional/i.test(sdTitle);
+            const optionalBesideGovt = !isOptional && /optional/i.test(govtNote);
+            const isActualGovt = Boolean(govtTitle) && !/bank holiday/i.test(`${govtNote} ${govtTitle}`);
+            const birthday = (birthdays[month.name] || {})[d] || null;
             let classes = 'day-box ';
+            if (isActualGovt) classes += 'has-govt-bullet ';
+            if (birthday) classes += 'is-birthday ';
             if (dayOfWeek === 5 || dayOfWeek === 6) classes += 'is-weekend ';
-            if (month.holidays[d]) classes += 'is-holiday ';
-            if (sdHolidays[month.name]?.includes(d)) {
-                    classes += 'is-sd-holiday ';
-                }
+            if (govtTitle) classes += 'is-holiday ';
+            if (isOptional) classes += 'is-optional-holiday ';
+            else if (sdTitle) classes += 'is-sd-holiday ';
+            if (optionalBesideGovt) classes += 'has-optional-mark ';
+            if (observanceTitle && !govtTitle && !sdTitle) classes += 'is-observance ';
+            if (seasonTitle && !govtTitle && !sdTitle && !observanceTitle) classes += 'is-season ';
+            if (worldTitle && !govtTitle && !sdTitle && !observanceTitle && !seasonTitle) classes += 'is-world-day ';
             if (isToday) classes += 'is-today ';
-            
+
             div.className = classes;
+            if (isOptional) {
+                div.setAttribute('aria-label', `${d}, Optional holiday: ${sdTitle}`);
+                div.setAttribute('title', sdTitle);
+                div.setAttribute('tabindex', '0');
+            } else if (sdTitle) {
+                div.setAttribute('aria-label', `${d}, SD Holiday: ${sdTitle}`);
+                div.setAttribute('tabindex', '0');
+            } else if (govtTitle) {
+                const note = govtNote || govtTitle;
+                div.setAttribute('title', note);
+                div.setAttribute('aria-label', `${d}, ${note}`);
+                if (optionalBesideGovt) div.setAttribute('tabindex', '0');
+            } else if (observanceTitle) {
+                div.setAttribute('title', observanceNote);
+                div.setAttribute('aria-label', `${d}, ${observanceNote}`);
+            } else if (seasonTitle) {
+                div.setAttribute('title', seasonNote);
+                div.setAttribute('aria-label', `${d}, ${seasonNote}`);
+            } else if (worldTitle) {
+                const note = month.worldNotes[d] || worldTitle;
+                div.setAttribute('title', note);
+                div.setAttribute('aria-label', `${d}, ${note}`);
+            }
+            if (birthday) {
+                const prevLabel = div.getAttribute('aria-label');
+                const prevTitle = div.getAttribute('title');
+                div.setAttribute('aria-label', prevLabel ? `${prevLabel}. ${birthday.note}` : `${d}, ${birthday.note}`);
+                div.setAttribute('title', prevTitle ? `${prevTitle} · ${birthday.note}` : birthday.note);
+                div.setAttribute('tabindex', '0');
+            }
+
+            const badge = isOptional
+                ? `<span class="optional-mark text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">OPTIONAL</span>
+                   <span class="sd-holiday-tip">${sdTitle}</span>`
+                : sdTitle
+                    ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">SD HOLIDAY</span>
+                       <span class="sd-holiday-tip">${sdTitle}</span>`
+                    : govtTitle
+                        ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${govtTitle}</span>${optionalBesideGovt ? `<span class="sd-holiday-tip">${govtNote}</span>` : ''}`
+                        : observanceTitle
+                            ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${observanceTitle}</span>`
+                            : seasonTitle
+                                ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${seasonTitle}</span>`
+                                : worldTitle
+                                    ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${worldTitle}</span>`
+                                    : '';
+            const birthdayName = birthday
+                ? `<span class="bday-name">${birthday.label}</span>`
+                : '';
+            const birthdayMark = birthday
+                ? `<span class="bday-mark" aria-hidden="true">🎂</span>`
+                : '';
+            const govtBullet = isActualGovt
+                ? `<span class="govt-bullet" aria-hidden="true">•</span>`
+                : '';
+
             div.innerHTML = `
-                <span class="text-sm font-extrabold">${d}</span>
-                ${sdHolidays[month.name]?.includes(d)
-                    ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">SD HOLIDAY</span>`
-                    : month.holidays[d]
-                        ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${month.holidays[d]}</span>`
-                        : ''
-                }
+                ${birthdayMark}
+                <span class="text-sm font-extrabold day-num">${govtBullet}${d}</span>
+                ${badge}
+                ${birthdayName}
             `;
             grid.appendChild(div);
         }
+    }
+
+    function setYear(year) {
+        if (year !== 2026 && year !== 2027) return;
+        currentYear = year;
+        if (today.getFullYear() === currentYear) {
+            currentMonthIdx = today.getMonth();
+        }
+        renderCalendar();
     }
 
     function changeMonth(delta) {
@@ -384,15 +2658,52 @@ link.href = `https://travelarii.com/search-results?location=${encodeURIComponent
         renderCalendar();
     }
 
-    function share(platform) {
-        const month = calendarData[currentMonthIdx];
-        const shareText = `Check out Biozed Hosen's Vision 2026 roadmap for ${month.name}! Local: ${month.local}, Global: ${month.intl}`;
-        const shareUrl = window.location.href;
-        let url = '';
+    function getMetaContent(selector, fallback = '') {
+        const el = document.querySelector(selector);
+        return (el?.getAttribute('content') || fallback).trim();
+    }
 
+    function getSharePayload() {
+        const shareUrl = getMetaContent('meta[property="og:url"]', 'https://sd-travel-calender.netlify.app/');
+        const month = getMonthView();
+        const shareTitle = `🗓️ Vision Calendar ${currentYear} | Bangladesh & World Travel Roadmap`;
+        const shareDescription = 'Jobs fill your pocket, but adventures fill your soul.';
+        const shareImage = getMetaContent('meta[property="og:image"]', `${shareUrl}og-image.jpg`);
+
+        const shareText = [
+            shareTitle,
+            '',
+            `${month.name} ${currentYear}`,
+            `🇧🇩 Local: ${month.local}`,
+            `🌍 Global: ${month.intl}`,
+            ...(currentYear === 2027 ? ['✨ 2027 theme: Eclipse of the Century & the world stage.'] : []),
+            '',
+            'Plan your year — Bangladesh trips, world escapes & travel hacks.',
+            shareUrl
+        ].join('\n');
+
+        return { month, shareUrl, shareTitle, shareDescription, shareImage, shareText };
+    }
+
+    async function share(platform) {
+        const { shareUrl, shareTitle, shareDescription, shareText } = getSharePayload();
+
+        // Native share uses page OG title/description/url (preview image comes from OG scrape)
+        if (platform === 'native' && navigator.share) {
+            try {
+                await navigator.share({
+                    title: shareTitle,
+                    text: shareText,
+                    url: shareUrl
+                });
+            } catch (_) { /* cancelled */ }
+            return;
+        }
+
+        let url = '';
         switch(platform) {
             case 'whatsapp':
-                url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+                url = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
                 break;
             case 'facebook':
                 url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
@@ -401,30 +2712,125 @@ link.href = `https://travelarii.com/search-results?location=${encodeURIComponent
                 url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
                 break;
             case 'messenger':
-                url = `fb-messenger://share/?link=${encodeURIComponent(shareUrl)}`;
+                if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                    url = `fb-messenger://share/?link=${encodeURIComponent(shareUrl)}`;
+                } else {
+                    url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+                }
                 break;
+            default:
+                url = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
         }
-        
-        if (url) window.open(url, '_blank');
+
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    function copyLink() {
-        const dummy = document.createElement('input');
-        document.body.appendChild(dummy);
-        dummy.value = window.location.href;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
-        
+    async function copyLink() {
+        const { shareUrl, shareText } = getSharePayload();
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(shareText);
+            } else {
+                const dummy = document.createElement('textarea');
+                document.body.appendChild(dummy);
+                dummy.value = shareText;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+            }
+        } catch (_) {
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = shareUrl;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+        }
+
         const feedback = document.getElementById('copy-feedback');
         feedback.style.display = 'block';
         setTimeout(() => feedback.style.display = 'none', 2000);
     }
 
     window.onload = () => {
+        initAnalogTicks();
+        updateClock();
+        setInterval(updateClock, 1000);
         updateLiveDate();
         renderCalendar();
+        initPinTip();
+        initHoleTips();
     };
+
+    function initPinTip() {
+        const shortcut = document.getElementById('pin-shortcut-key');
+        if (shortcut) {
+            const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+            shortcut.textContent = isMac ? '⌘' : 'Ctrl';
+        }
+        document.addEventListener('click', (e) => {
+            const tip = document.getElementById('pin-tip');
+            if (tip && !tip.contains(e.target)) closePinTip();
+            if (!e.target.closest('.binder-hole-wrap')) closeAllHoleTips();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePinTip();
+                closeAllHoleTips();
+            }
+        });
+    }
+
+    function closePinTip() {
+        const tip = document.getElementById('pin-tip');
+        const btn = document.getElementById('pin-tip-btn');
+        if (!tip || !btn) return;
+        tip.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function togglePinTip(event) {
+        event.stopPropagation();
+        const tip = document.getElementById('pin-tip');
+        const btn = document.getElementById('pin-tip-btn');
+        const open = !tip.classList.contains('is-open');
+        tip.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (open) {
+            closeAllHoleTips();
+            const feedback = document.getElementById('pin-feedback');
+            const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+            feedback.textContent = isMac ? 'Press ⌘ + D to pin' : 'Press Ctrl + D to pin';
+            feedback.style.display = 'block';
+            setTimeout(() => { feedback.style.display = 'none'; }, 2200);
+        }
+    }
+
+    function initHoleTips() {
+        /* click + escape handlers live in initPinTip */
+    }
+
+    function closeAllHoleTips() {
+        [1, 2, 3].forEach((n) => {
+            const wrap = document.getElementById('hole-wrap-' + n);
+            const btn = document.getElementById('hole-btn-' + n);
+            if (wrap) wrap.classList.remove('is-open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function toggleHoleTip(event, n) {
+        event.stopPropagation();
+        const wrap = document.getElementById('hole-wrap-' + n);
+        const btn = document.getElementById('hole-btn-' + n);
+        if (!wrap || !btn) return;
+        const open = !wrap.classList.contains('is-open');
+        closeAllHoleTips();
+        closePinTip();
+        wrap.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
     </script>
 </body>
 </html>

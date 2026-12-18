@@ -268,6 +268,9 @@
             position: relative;
             z-index: 1;
         }
+        .calendar-panel > .reserve-row {
+            z-index: 30;
+        }
 
         .calendar-grid {
             display: grid;
@@ -277,6 +280,9 @@
             min-height: 0;
             flex: 1 1 auto;
             align-content: stretch;
+            position: relative;
+            overflow: visible;
+            z-index: 4;
         }
 
         .day-box {
@@ -616,7 +622,7 @@
             }
         }
 
-        .is-holiday { color: #065f46; }
+        .is-holiday { color: inherit; }
 
         .month-nav-btn {
             width: 3rem;
@@ -678,6 +684,96 @@
             background: rgba(15, 23, 42, 0.82) !important;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .reserve-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .reserve-tip {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: calc(100% + 10px);
+            z-index: 120;
+            display: flex;
+            gap: 0.7rem;
+            padding: 0.55rem;
+            border-radius: 1rem;
+            background: rgba(15, 23, 42, 0.96);
+            color: #f8fafc;
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            pointer-events: none;
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+        }
+        .reserve-tip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 1.4rem;
+            border: 6px solid transparent;
+            border-top-color: rgba(15, 23, 42, 0.96);
+        }
+        .reserve-wrap:hover .reserve-tip,
+        .reserve-wrap:focus-within .reserve-tip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .reserve-tip-shot {
+            width: 86px;
+            min-height: 86px;
+            border-radius: 0.75rem;
+            background-size: cover;
+            background-position: center;
+            flex: 0 0 auto;
+        }
+        .reserve-tip-body {
+            min-width: 0;
+            padding: 0.15rem 0.25rem 0.1rem 0;
+        }
+        .reserve-tip-kicker {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #93c5fd;
+        }
+        .reserve-tip-title {
+            margin-top: 0.15rem;
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+        .reserve-tip-copy {
+            margin-top: 0.28rem;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: #cbd5e1;
+        }
+        .reserve-tip-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.4rem;
+        }
+        .reserve-chip {
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.4rem;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.22);
+            color: #bfdbfe;
+        }
+        .reserve-chip.is-book {
+            background: rgba(251, 191, 36, 0.18);
+            color: #fde68a;
         }
 
         .social-row {
@@ -996,38 +1092,29 @@
         }
         .day-box.is-sd-holiday:hover .sd-holiday-tip,
         .day-box.is-sd-holiday:focus-within .sd-holiday-tip,
-        .day-box.is-optional-holiday:hover .sd-holiday-tip,
-        .day-box.is-optional-holiday:focus-within .sd-holiday-tip {
+        .day-box.has-govt-bullet:hover .sd-holiday-tip,
+        .day-box.has-govt-bullet:focus-within .sd-holiday-tip {
             opacity: 1;
             visibility: visible;
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Optional holidays stay on the grid, marked pink */
+        /* Optional holidays stay marked, with no hover of their own. */
         .day-box.is-optional-holiday:not(.is-today) {
-            cursor: pointer;
+            cursor: default;
             position: relative;
-            z-index: 1;
+            z-index: 0;
             border: 2px solid #ec4899 !important;
             background: rgba(252, 231, 243, 0.94) !important;
             color: #9d174d !important;
             box-shadow: inset 0 0 0 1px rgba(236, 72, 153, 0.12);
         }
-        .day-box.is-optional-holiday:not(.is-today):hover {
-            background: #ec4899 !important;
-            color: #ffffff !important;
-            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.4);
-            transform: translateY(-3px) scale(1.05);
-            z-index: 20;
-        }
         .day-box.is-optional-holiday .optional-mark {
             color: #db2777;
         }
-        .day-box.is-optional-holiday:hover .optional-mark {
-            color: #ffffff;
-        }
         .day-box.is-optional-holiday .sd-holiday-tip,
-        .day-box.has-optional-mark .sd-holiday-tip {
+        .day-box.has-optional-mark .sd-holiday-tip,
+        .day-box.has-govt-bullet .sd-holiday-tip {
             position: absolute;
             left: 50%;
             top: calc(100% + 6px);
@@ -1051,7 +1138,8 @@
             z-index: 30;
         }
         .day-box.is-optional-holiday .sd-holiday-tip::after,
-        .day-box.has-optional-mark .sd-holiday-tip::after {
+        .day-box.has-optional-mark .sd-holiday-tip::after,
+        .day-box.has-govt-bullet .sd-holiday-tip::after {
             content: '';
             position: absolute;
             bottom: 100%;
@@ -1059,12 +1147,6 @@
             transform: translateX(-50%);
             border: 5px solid transparent;
             border-bottom-color: rgba(131, 24, 67, 0.96);
-        }
-        .day-box.has-optional-mark:hover .sd-holiday-tip,
-        .day-box.has-optional-mark:focus-within .sd-holiday-tip {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
         }
         .day-box.is-optional-holiday::after,
         .day-box.has-optional-mark::after {
@@ -1080,15 +1162,50 @@
             z-index: 2;
             pointer-events: none;
         }
-        .day-box.is-optional-holiday:hover::after {
-            background: #fff;
-            box-shadow: none;
-        }
         .day-box.is-weekend.is-optional-holiday:not(.is-today) {
             box-shadow: 0 0 0 2px #e9d5ff, 0 0 12px rgba(125, 211, 252, 0.55) !important;
         }
-        .day-box.is-weekend.is-optional-holiday:not(.is-today):hover {
-            box-shadow: 0 0 0 2px #c4b5fd, 0 10px 20px rgba(236, 72, 153, 0.4) !important;
+
+        /* Government holidays: yellow to orange, distinct from pink optional days. */
+        .day-box.has-govt-bullet:not(.is-today) {
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            border: 2px solid #f97316 !important;
+            background: linear-gradient(160deg, #fef3c7 0%, #fdba74 100%) !important;
+            background-image: linear-gradient(160deg, #fef3c7 0%, #fdba74 100%) !important;
+            color: #9a3412 !important;
+        }
+        .day-box.has-govt-bullet:not(.is-birthday):not(.is-today):hover,
+        .day-box.is-weekend.has-govt-bullet:not(.is-birthday):not(.is-today):hover {
+            background: linear-gradient(160deg, #fb923c 0%, #ea580c 100%) !important;
+            background-image: linear-gradient(160deg, #fb923c 0%, #ea580c 100%) !important;
+            color: #fff7ed !important;
+            border: 2px solid #c2410c !important;
+            box-shadow: 0 14px 28px rgba(234, 88, 12, 0.45) !important;
+            transform: translateY(-4px) scale(1.06);
+            z-index: 80;
+        }
+        .day-box.has-govt-bullet:not(.is-birthday):not(.is-today):hover .govt-bullet {
+            color: #fff7ed;
+        }
+        .day-box.has-govt-bullet .sd-holiday-tip {
+            z-index: 90;
+            top: auto;
+            bottom: calc(100% + 8px);
+            background: rgba(154, 52, 18, 0.96);
+            color: #fff7ed;
+            box-shadow: 0 12px 24px rgba(154, 52, 18, 0.28);
+        }
+        .day-box.has-govt-bullet .sd-holiday-tip::after {
+            bottom: auto;
+            top: 100%;
+            border-bottom-color: transparent;
+            border-top-color: rgba(154, 52, 18, 0.96);
+        }
+        .day-box.has-govt-bullet:hover .sd-holiday-tip,
+        .day-box.has-govt-bullet:focus-within .sd-holiday-tip {
+            transform: translateX(-50%) translateY(0);
         }
 
         .year-tab {
@@ -1362,9 +1479,8 @@
             color: #92400e;
         }
 
-        /* Dream border: lavender → blush → sky. Government, observance, season, and Sat/Sun. */
-        .day-box.is-weekend:not(.is-today):not(.is-optional-holiday),
-        .day-box.is-holiday:not(.is-today):not(.is-optional-holiday),
+        /* Dream border: lavender → blush → sky. Observance, season, and Sat/Sun. */
+        .day-box.is-weekend:not(.is-today):not(.is-optional-holiday):not(.has-govt-bullet),
         .day-box.is-observance:not(.is-today),
         .day-box.is-season:not(.is-today),
         .day-box.is-sd-holiday.is-weekend:not(.is-today),
@@ -1377,10 +1493,6 @@
                 linear-gradient(145deg, #c4b5fd 0%, #f0abfc 48%, #7dd3fc 100%) !important;
             background-origin: border-box !important;
             background-clip: padding-box, border-box !important;
-        }
-        .day-box.is-holiday:not(.is-today):not(.is-optional-holiday) {
-            --day-fill: rgba(209, 250, 229, 0.97);
-            color: #065f46 !important;
         }
         .day-box.is-observance:not(.is-today) {
             --day-fill: rgba(237, 233, 254, 0.97);
@@ -1432,7 +1544,6 @@
             flex: 0 0 auto;
         }
         .swatch-dream,
-        .swatch-gov,
         .swatch-obs,
         .swatch-season {
             border: 1.5px solid transparent;
@@ -1443,7 +1554,10 @@
                 linear-gradient(145deg, #c4b5fd, #f0abfc 48%, #7dd3fc);
         }
         .swatch-dream { --swatch-fill: #fff; }
-        .swatch-gov { --swatch-fill: #d1fae5; }
+        .swatch-gov {
+            background: linear-gradient(160deg, #fef3c7, #fdba74);
+            border: 1.5px solid #f97316;
+        }
         .swatch-obs { --swatch-fill: #ede9fe; }
         .swatch-season { --swatch-fill: #ffedd5; }
         .swatch-optional {
@@ -1457,7 +1571,7 @@
         }
         .legend-bullet,
         .govt-bullet {
-            color: #047857;
+            color: #c2410c;
             font-weight: 900;
             line-height: 1;
         }
@@ -1504,6 +1618,107 @@
         }
         .day-box.is-today .bday-name {
             color: #ffe4e6;
+        }
+        .day-box.is-birthday {
+            cursor: pointer;
+            position: relative;
+        }
+        .day-box.is-birthday:hover,
+        .day-box.is-birthday:focus-within,
+        .day-box.is-weekend.is-birthday:hover,
+        .day-box.has-govt-bullet.is-birthday:hover,
+        .day-box.is-optional-holiday.is-birthday:hover {
+            z-index: 90 !important;
+            transform: translateY(-5px) scale(1.08);
+            background: linear-gradient(160deg, #fff1f2 0%, #fde68a 48%, #fbcfe8 100%) !important;
+            background-image: linear-gradient(160deg, #fff1f2 0%, #fde68a 48%, #fbcfe8 100%) !important;
+            color: #9f1239 !important;
+            border: 2px solid #f43f5e !important;
+            box-shadow:
+                0 16px 32px rgba(244, 63, 94, 0.38),
+                0 0 0 4px rgba(251, 191, 36, 0.45) !important;
+        }
+        .day-box.is-birthday:hover .bday-mark,
+        .day-box.is-birthday:focus-within .bday-mark {
+            animation: bday-cake 0.55s ease-in-out infinite;
+        }
+        .day-box.is-birthday:hover .bday-name,
+        .day-box.is-birthday:focus-within .bday-name {
+            color: #9f1239;
+        }
+        .bday-pop {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            overflow: visible;
+        }
+        .bday-pop i {
+            position: absolute;
+            left: 50%;
+            top: 42%;
+            font-style: normal;
+            font-size: 11px;
+            line-height: 1;
+            opacity: 0;
+        }
+        .day-box.is-birthday:hover .bday-pop i,
+        .day-box.is-birthday:focus-within .bday-pop i {
+            animation: bday-burst 0.85s ease-out infinite;
+        }
+        .bday-pop i:nth-child(1) { animation-delay: 0s; }
+        .bday-pop i:nth-child(2) { animation-delay: 0.08s; }
+        .bday-pop i:nth-child(3) { animation-delay: 0.16s; }
+        .bday-pop i:nth-child(4) { animation-delay: 0.04s; }
+        .bday-pop i:nth-child(5) { animation-delay: 0.2s; }
+        .bday-tip {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 8px);
+            transform: translateX(-50%) translateY(4px);
+            min-width: 132px;
+            max-width: 190px;
+            padding: 0.4rem 0.55rem;
+            border-radius: 0.55rem;
+            background: rgba(136, 19, 55, 0.96);
+            color: #fff1f2;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+            white-space: normal;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 95;
+            box-shadow: 0 12px 24px rgba(136, 19, 55, 0.28);
+        }
+        .bday-tip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: rgba(136, 19, 55, 0.96);
+        }
+        .day-box.is-birthday:hover .bday-tip,
+        .day-box.is-birthday:focus-within .bday-tip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .day-box.is-birthday.has-govt-bullet .sd-holiday-tip {
+            display: none;
+        }
+        @keyframes bday-cake {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-4px) rotate(8deg) scale(1.2); }
+        }
+        @keyframes bday-burst {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.3); }
+            25% { opacity: 1; }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)) scale(1); }
         }
 
         .main-card.theme-2027 {
@@ -1746,12 +1961,28 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-3 mt-auto shrink-0">
-                    <a id="travel-link"
-   href="#"
-   target="_blank"
-   class="flex-grow py-4 bg-slate-900 text-white rounded-2xl text-center text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
-</a>
+                <div class="reserve-row flex flex-col sm:flex-row gap-3 mt-auto shrink-0">
+                    <div class="reserve-wrap">
+                        <a id="travel-link"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-describedby="reserve-tip"
+                           class="block py-4 bg-slate-900 text-white rounded-2xl text-center text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
+                        </a>
+                        <div class="reserve-tip" id="reserve-tip" role="tooltip">
+                            <div class="reserve-tip-shot" id="reserve-tip-shot"></div>
+                            <div class="reserve-tip-body">
+                                <p class="reserve-tip-kicker">Travelarii</p>
+                                <p class="reserve-tip-title" id="reserve-tip-title"></p>
+                                <p class="reserve-tip-copy">Click opens live stays. Book only after you choose one — you pay on the partner site.</p>
+                                <div class="reserve-tip-actions">
+                                    <span class="reserve-chip">Click · view stays</span>
+                                    <span class="reserve-chip is-book">Book · after you pick</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="month-nav-row flex gap-2 shrink-0 items-center">
                         <button onclick="changeMonth(-1)" class="month-nav-btn" aria-label="Previous month"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"/></svg></button>
                         <button onclick="changeMonth(1)" class="month-nav-btn" aria-label="Next month"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg></button>
@@ -2495,6 +2726,7 @@
 
     const birthdays = {
         January: {
+            1: { label: "SOWDREAM", note: "Sowdream Birthday" },
             8: { label: "SIUM", note: "Happy Birthday, Sium Vai!" },
             26: { label: "FAHIM", note: "Happy Birthday, Fahim" }
         },
@@ -2503,6 +2735,10 @@
         },
         June: {
             6: { label: "SIZAN", note: "Happy Birthday, Khalid Sizan" }
+        },
+        August: {
+            23: { label: "SAMIYA", note: "Happy Birthday, Samiya Benjir Trisun" },
+            31: { label: "FARJANA", note: "Happy Birthday, Farjana Yesmin Sujana" }
         },
         September: {
             5: { label: "SHOAIB", note: "Happy Birthday, Shoaib Vaiya" }
@@ -2532,6 +2768,10 @@
         const link = document.getElementById('travel-link');
         link.innerText = `RESERVE ${month.intl.toUpperCase()}`;
         link.href = `https://travelarii.com/search-results?location=${encodeURIComponent(month.intl)}`;
+        const reserveTitle = document.getElementById('reserve-tip-title');
+        const reserveShot = document.getElementById('reserve-tip-shot');
+        if (reserveTitle) reserveTitle.textContent = `${month.intl} stays`;
+        if (reserveShot) reserveShot.style.backgroundImage = `url('${month.intlBg}')`;
         document.getElementById('calendar-month-title').innerText = month.name;
 
         updateYearUI();
@@ -2589,7 +2829,7 @@
                 const note = govtNote || govtTitle;
                 div.setAttribute('title', note);
                 div.setAttribute('aria-label', `${d}, ${note}`);
-                if (optionalBesideGovt) div.setAttribute('tabindex', '0');
+                div.setAttribute('tabindex', '0');
             } else if (observanceTitle) {
                 div.setAttribute('title', observanceNote);
                 div.setAttribute('aria-label', `${d}, ${observanceNote}`);
@@ -2610,13 +2850,12 @@
             }
 
             const badge = isOptional
-                ? `<span class="optional-mark text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">OPTIONAL</span>
-                   <span class="sd-holiday-tip">${sdTitle}</span>`
+                ? `<span class="optional-mark text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">OPTIONAL</span>`
                 : sdTitle
                     ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">SD HOLIDAY</span>
                        <span class="sd-holiday-tip">${sdTitle}</span>`
                     : govtTitle
-                        ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${govtTitle}</span>${optionalBesideGovt ? `<span class="sd-holiday-tip">${govtNote}</span>` : ''}`
+                        ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${govtTitle}</span><span class="sd-holiday-tip">${govtNote || govtTitle}</span>`
                         : observanceTitle
                             ? `<span class="text-[7px] font-black uppercase text-center mt-1 leading-tight px-1">${observanceTitle}</span>`
                             : seasonTitle
@@ -2628,7 +2867,9 @@
                 ? `<span class="bday-name">${birthday.label}</span>`
                 : '';
             const birthdayMark = birthday
-                ? `<span class="bday-mark" aria-hidden="true">🎂</span>`
+                ? `<span class="bday-mark" aria-hidden="true">🎂</span>
+                   <span class="bday-pop" aria-hidden="true"><i style="--x:-22px;--y:-20px">🎉</i><i style="--x:20px;--y:-18px">✨</i><i style="--x:-16px;--y:10px">🎊</i><i style="--x:18px;--y:12px">💛</i><i style="--x:0px;--y:-24px">🎂</i></span>
+                   <span class="bday-tip">${birthday.note}</span>`
                 : '';
             const govtBullet = isActualGovt
                 ? `<span class="govt-bullet" aria-hidden="true">•</span>`
@@ -2654,7 +2895,16 @@
     }
 
     function changeMonth(delta) {
-        currentMonthIdx = (currentMonthIdx + delta + 12) % 12;
+        const nextIdx = currentMonthIdx + delta;
+        if (currentYear === 2026 && nextIdx > 11) {
+            currentYear = 2027;
+            currentMonthIdx = 0;
+        } else if (currentYear === 2027 && nextIdx < 0) {
+            currentYear = 2026;
+            currentMonthIdx = 11;
+        } else {
+            currentMonthIdx = (nextIdx + 12) % 12;
+        }
         renderCalendar();
     }
 
